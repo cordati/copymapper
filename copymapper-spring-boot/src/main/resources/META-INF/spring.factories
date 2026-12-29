@@ -1,2 +1,2 @@
 org.springframework.boot.EnvironmentPostProcessor=\
-  pt.dazz.copymapper.spring.OldPropertiesCheck
+  com.cordati.copymapper.spring.OldPropertiesCheck

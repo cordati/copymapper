@@ -41,7 +41,7 @@ val mutationModules = mapOf(
 val gradlePluginModules = setOf("copymapper-copybook-gradle-plugin")
 
 allprojects {
-    group = "pt.dazz.copymapper"
+    group = "com.cordati.copymapper"
     // The release workflow passes -PreleaseVersion=X.Y.Z. Local builds use the snapshot version.
     version = providers.gradleProperty("releaseVersion").getOrElse("0.1.0-SNAPSHOT")
 }
@@ -129,7 +129,7 @@ subprojects {
         extensions.configure<PitestPluginExtension> {
             pitestVersion = catalog.versions.pitest.asProvider().get()
             junit5PluginVersion = catalog.versions.pitest.junit5.get()
-            targetClasses = setOf("pt.dazz.copymapper.*")
+            targetClasses = setOf("com.cordati.copymapper.*")
             // The architecture tests read the class files. A mutation does not change their result.
             excludedTestClasses = setOf("*.ArchitectureTest")
             threads = Runtime.getRuntime().availableProcessors()
@@ -178,7 +178,7 @@ subprojects {
                 this.name.set(project.name)
                 description.set(moduleDescription)
                 inceptionYear.set("2026")
-                url.set("https://github.com/dazz-pt/copymapper")
+                url.set("https://github.com/cordati/copymapper")
                 licenses {
                     license {
                         this.name.set("MIT License")
@@ -194,9 +194,9 @@ subprojects {
                     }
                 }
                 scm {
-                    url.set("https://github.com/dazz-pt/copymapper")
-                    connection.set("scm:git:https://github.com/dazz-pt/copymapper.git")
-                    developerConnection.set("scm:git:ssh://git@github.com/dazz-pt/copymapper.git")
+                    url.set("https://github.com/cordati/copymapper")
+                    connection.set("scm:git:https://github.com/cordati/copymapper.git")
+                    developerConnection.set("scm:git:ssh://git@github.com/cordati/copymapper.git")
                 }
             }
         }

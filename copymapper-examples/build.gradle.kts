@@ -28,7 +28,7 @@ copybookDir.listFiles { file -> file.name.endsWith(".cpy") }.orEmpty().sortedBy 
             }) {
             description = "Generates the CopyMapper classes of $name.cpy."
             classpath = copybookGenerator
-            mainClass = "pt.dazz.copymapper.copybook.cli.Main"
+            mainClass = "com.cordati.copymapper.copybook.cli.Main"
             inputs.file(copybook)
             if (config.exists()) {
                 inputs.file(config)
@@ -36,7 +36,7 @@ copybookDir.listFiles { file -> file.name.endsWith(".cpy") }.orEmpty().sortedBy 
             outputs.dir(outputDir)
             doFirst { delete(outputDir) }
             args = listOf("generate", copybook.path,
-                "--package", "pt.dazz.copymapper.examples.copybook",
+                "--package", "com.cordati.copymapper.examples.copybook",
                 "--output-dir", outputDir.get().asFile.path) +
                 (if (config.exists()) listOf("--config", config.path) else listOf())
         }

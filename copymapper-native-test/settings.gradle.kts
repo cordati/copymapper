@@ -7,7 +7,7 @@ pluginManagement {
     }
 }
 
-// The pt.dazz.copymapper libraries come from the root build.
+// The com.cordati.copymapper libraries come from the root build.
 includeBuild("..")
 
 rootProject.name = "copymapper-native-test"

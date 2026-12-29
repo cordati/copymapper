@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>pt.dazz.copymapper.examples</groupId>
+    <groupId>com.cordati.copymapper.examples</groupId>
     <artifactId>copymapper-examples-maven-plugin</artifactId>
     <version>1.0.0-SNAPSHOT</version>
   </parent>
@@ -14,7 +14,7 @@
 
   <dependencies>
     <dependency>
-      <groupId>pt.dazz.copymapper</groupId>
+      <groupId>com.cordati.copymapper</groupId>
       <artifactId>copymapper-core</artifactId>
     </dependency>
   </dependencies>
@@ -28,19 +28,19 @@
           <!-- The processor generates the codecs of the generated classes. -->
           <annotationProcessorPaths>
             <path>
-              <groupId>pt.dazz.copymapper</groupId>
+              <groupId>com.cordati.copymapper</groupId>
               <artifactId>copymapper-processor</artifactId>
               <version>${copymapper.version}</version>
             </path>
           </annotationProcessorPaths>
         </configuration>
       </plugin>
-      <!-- src/main/copybook/orders/GET-ORDER.cpy goes to pt.dazz.copymapper.examples.maven.orders. -->
+      <!-- src/main/copybook/orders/GET-ORDER.cpy goes to com.cordati.copymapper.examples.maven.orders. -->
       <plugin>
-        <groupId>pt.dazz.copymapper</groupId>
+        <groupId>com.cordati.copymapper</groupId>
         <artifactId>copymapper-copybook-maven-plugin</artifactId>
         <configuration>
-          <packageName>pt.dazz.copymapper.examples.maven</packageName>
+          <packageName>com.cordati.copymapper.examples.maven</packageName>
           <copyDirs>
             <copyDir>src/main/copylib</copyDir>
           </copyDirs>

@@ -1,6 +1,6 @@
 plugins {
     java
-    id("pt.dazz.copymapper.copybook")
+    id("com.cordati.copymapper.copybook")
 }
 
 repositories {
@@ -14,10 +14,10 @@ java {
 }
 
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-core")
-    annotationProcessor("pt.dazz.copymapper:copymapper-processor")
+    implementation("com.cordati.copymapper:copymapper-core")
+    annotationProcessor("com.cordati.copymapper:copymapper-processor")
 
-    testImplementation("pt.dazz.copymapper:copymapper-transport-simulator")
+    testImplementation("com.cordati.copymapper:copymapper-transport-simulator")
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testImplementation("org.assertj:assertj-core:3.27.7")
@@ -25,10 +25,10 @@ dependencies {
 }
 
 // Generate the classes of each copybook in src/main/copybook. The directory of a copybook
-// gives its subpackage: orders/ORDER.cpy goes to pt.dazz.copymapper.examples.plugin.orders.
+// gives its subpackage: orders/ORDER.cpy goes to com.cordati.copymapper.examples.plugin.orders.
 copymapper {
     copybooks {
-        packageName = "pt.dazz.copymapper.examples.plugin"
+        packageName = "com.cordati.copymapper.examples.plugin"
         copyDirs.from("src/main/copylib")
     }
 }

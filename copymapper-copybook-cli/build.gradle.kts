@@ -4,7 +4,7 @@ dependencies {
     implementation(project(":copymapper-copybook"))
 }
 
-val mainClass = "pt.dazz.copymapper.copybook.cli.Main"
+val mainClass = "com.cordati.copymapper.copybook.cli.Main"
 
 tasks.jar {
     manifest { attributes("Main-Class" to mainClass) }
