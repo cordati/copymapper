@@ -11,15 +11,15 @@ Put the jar in a repository of your company, or in a folder of your project.
 
 ```kotlin
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-transport-ctg:<version>")
-    annotationProcessor("pt.dazz.copymapper:copymapper-processor:<version>")
+    implementation("com.cordati.copymapper:copymapper-transport-ctg:<version>")
+    annotationProcessor("com.cordati.copymapper:copymapper-processor:<version>")
     runtimeOnly(files("libs/ctgclient.jar"))   // or the artifact in your company repository
 }
 ```
 
 ```xml
 <dependency>
-  <groupId>pt.dazz.copymapper</groupId>
+  <groupId>com.cordati.copymapper</groupId>
   <artifactId>copymapper-transport-ctg</artifactId>
   <version>${copymapper.version}</version>
 </dependency>

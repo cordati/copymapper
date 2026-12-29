@@ -108,10 +108,10 @@ Each increment adds only the lines of its transport. A `compileOnly` dependency 
 
 | Package | Content |
 |---|---|
-| `pt.dazz.copymapper.spring` | `CopyMapperAutoConfiguration`, `CopyMapperProperties`, `CopyMapperTransportProperties`, `TransportType`. |
-| `pt.dazz.copymapper.spring.ctg` | `CtgTransportAutoConfiguration`, `CtgTransportProperties`, `CtgTransportBuilderCustomizer`. |
-| `pt.dazz.copymapper.spring.mq` | `MqTransportAutoConfiguration`, `MqTransportProperties`, `MqTransportBuilderCustomizer`. |
-| `pt.dazz.copymapper.spring.http` | `HttpTransportAutoConfiguration`, `HttpTransportProperties`, `HttpTransportBuilderCustomizer`. |
+| `com.cordati.copymapper.spring` | `CopyMapperAutoConfiguration`, `CopyMapperProperties`, `CopyMapperTransportProperties`, `TransportType`. |
+| `com.cordati.copymapper.spring.ctg` | `CtgTransportAutoConfiguration`, `CtgTransportProperties`, `CtgTransportBuilderCustomizer`. |
+| `com.cordati.copymapper.spring.mq` | `MqTransportAutoConfiguration`, `MqTransportProperties`, `MqTransportBuilderCustomizer`. |
+| `com.cordati.copymapper.spring.http` | `HttpTransportAutoConfiguration`, `HttpTransportProperties`, `HttpTransportBuilderCustomizer`. |
 
 `AutoConfiguration.imports` lists the three new classes.
 

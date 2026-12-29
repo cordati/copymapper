@@ -2,7 +2,7 @@
 
 Date: 2026-11-16
 Status: implemented in v0.27.0.
-Base package: `pt.dazz.copymapper`
+Base package: `com.cordati.copymapper`
 Parent specs: `2026-11-10-copymapper-design.md`, `2026-11-11-copymapper-subtypes-design.md`
 Issue: #38
 
@@ -90,7 +90,7 @@ These are facts from `main` (v0.26.0):
 
 ### 4.2 The annotation `@Group`
 
-`@Group` (field, in `pt.dazz.copymapper.annotation`, retention `CLASS`) maps a COBOL group without `OCCURS` to a field of a **group class**.
+`@Group` (field, in `com.cordati.copymapper.annotation`, retention `CLASS`) maps a COBOL group without `OCCURS` to a field of a **group class**.
 
 | Attribute | Meaning | Default |
 |---|---|---|
@@ -283,7 +283,7 @@ A member that is not valid on read gives `null` and no message (5.5).
 - `@Group` (new) and the attribute `redefines` on `@Field` and `@Occurs`.
 - `BookReader.area(String field, int length)` (new). It checks that `length` bytes remain, with the message of `take`. It gives a reader on a copy of the bytes of the area, and it moves this reader after the area. Thus, a member cannot read past the end of the area.
 - `BookReader.orNull(Supplier<J> read)` (new, static). It calls `read`, and it gives `null` if `read` throws `InvalidValueException`. Other exceptions go to the caller. A generated codec calls it once for each member of an area. A lambda is not reflection.
-- `InvalidValueException` (new, in `pt.dazz.copymapper.exception`), a subclass of `MappingException`. The messages do not change.
+- `InvalidValueException` (new, in `com.cordati.copymapper.exception`), a subclass of `MappingException`. The messages do not change.
 - `BookWriter`: no change. The generated code selects the member before it writes, and it calls `writeFiller` for the remaining bytes.
 
 The method names are a builder call.

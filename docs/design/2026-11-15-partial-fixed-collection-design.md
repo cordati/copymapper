@@ -344,7 +344,7 @@ The model and the generated classes also change:
 - `copymapper-processor`: each compile error of section 7. The generated code for each mode, for a response with 0 slots, some slots, and the full area. Each message of section 10. A class with subtypes, items with subtypes, and items with an inner fixed collection. A class without `partial` keeps the current messages. An `INPUT_OUTPUT` collection: the request needs the full area, the response can be partial.
 - `copymapper-transport-simulator`: a byte-level `SimulatedOperation` returns a short response.
 - `copymapper-copybook`, CLI, and plugins: the option in the options file and on the command line, each diagnostic of section 11.2, the model JSON, and the generated annotation.
-- `copymapper-examples`: the example `ListOpenOrders` in package `pt.dazz.copymapper.examples.orders`, with a round-trip test through the simulator.
+- `copymapper-examples`: the example `ListOpenOrders` in package `com.cordati.copymapper.examples.orders`, with a round-trip test through the simulator.
 
 ## 13. Documentation
 

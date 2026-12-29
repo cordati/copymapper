@@ -5,15 +5,15 @@ The module includes `copymapper-core` and `spring-boot-autoconfigure`. The core 
 
 ```kotlin
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-spring-boot:<version>")
-    annotationProcessor("pt.dazz.copymapper:copymapper-processor:<version>")
-    testImplementation("pt.dazz.copymapper:copymapper-transport-simulator:<version>")
+    implementation("com.cordati.copymapper:copymapper-spring-boot:<version>")
+    annotationProcessor("com.cordati.copymapper:copymapper-processor:<version>")
+    testImplementation("com.cordati.copymapper:copymapper-transport-simulator:<version>")
 }
 ```
 
 ```xml
 <dependency>
-  <groupId>pt.dazz.copymapper</groupId>
+  <groupId>com.cordati.copymapper</groupId>
   <artifactId>copymapper-spring-boot</artifactId>
   <version>${copymapper.version}</version>
 </dependency>
@@ -80,7 +80,7 @@ copymapper.charset=IBM500
 copymapper.max-calls=50
 ```
 
-The properties bind to the record `pt.dazz.copymapper.spring.CopyMapperProperties`, with the prefix `copymapper`.
+The properties bind to the record `com.cordati.copymapper.spring.CopyMapperProperties`, with the prefix `copymapper`.
 
 The JAR of `copymapper-spring-boot` contains the file `META-INF/spring-configuration-metadata.json`.
 The IDE reads this file. It completes the `copymapper.*` properties in `application.properties` and `application.yml`, and it shows the description and the default value of each property.
@@ -117,9 +117,9 @@ For the transport itself, see [CICS Transaction Gateway](CICS-Transaction-Gatewa
 
 ```kotlin
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-spring-boot:<version>")
-    implementation("pt.dazz.copymapper:copymapper-transport-ctg:<version>")
-    annotationProcessor("pt.dazz.copymapper:copymapper-processor:<version>")
+    implementation("com.cordati.copymapper:copymapper-spring-boot:<version>")
+    implementation("com.cordati.copymapper:copymapper-transport-ctg:<version>")
+    annotationProcessor("com.cordati.copymapper:copymapper-processor:<version>")
     runtimeOnly(files("libs/ctgclient.jar"))   // or the artifact in your company repository
 }
 ```
@@ -190,9 +190,9 @@ For the transport itself, see [HTTP transport](HTTP-transport).
 
 ```kotlin
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-spring-boot:<version>")
-    implementation("pt.dazz.copymapper:copymapper-transport-http:<version>")
-    annotationProcessor("pt.dazz.copymapper:copymapper-processor:<version>")
+    implementation("com.cordati.copymapper:copymapper-spring-boot:<version>")
+    implementation("com.cordati.copymapper:copymapper-transport-http:<version>")
+    annotationProcessor("com.cordati.copymapper:copymapper-processor:<version>")
 }
 ```
 
@@ -266,10 +266,10 @@ Another source is also correct, for example the Artemis auto-configuration of Sp
 
 ```kotlin
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-spring-boot:<version>")
-    implementation("pt.dazz.copymapper:copymapper-transport-mq:<version>")
+    implementation("com.cordati.copymapper:copymapper-spring-boot:<version>")
+    implementation("com.cordati.copymapper:copymapper-transport-mq:<version>")
     implementation("com.ibm.mq:mq-jms-spring-boot-starter:<version>")   // IBM license
-    annotationProcessor("pt.dazz.copymapper:copymapper-processor:<version>")
+    annotationProcessor("com.cordati.copymapper:copymapper-processor:<version>")
 }
 ```
 

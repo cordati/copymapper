@@ -1,11 +1,11 @@
 # CopyMapper copybook Maven plugin
 
-The plugin `pt.dazz.copymapper:copymapper-copybook-maven-plugin` runs the CopyMapper copybook generator in a Maven build.
+The plugin `com.cordati.copymapper:copymapper-copybook-maven-plugin` runs the CopyMapper copybook generator in a Maven build.
 It reads a directory tree of COBOL copybooks and writes the annotated Java classes in the phase `generate-sources`.
 The directories of the tree give the Java subpackages.
 
 The plugin has the same rules as the [Gradle plugin](../copymapper-copybook-gradle-plugin/README.md). Both plugins use the same code in `copymapper-copybook`.
-For the mapping rules, the options, and the limitations of the generator, see the page "Copybook generator" in the [wiki](https://github.com/dazz-pt/copymapper/wiki/Copybook-generator).
+For the mapping rules, the options, and the limitations of the generator, see the page "Copybook generator" in the [wiki](https://github.com/cordati/copymapper/wiki/Copybook-generator).
 
 ## 1. What the plugin does
 
@@ -27,7 +27,7 @@ Requirements:
 ```xml
 <dependencies>
   <dependency>
-    <groupId>pt.dazz.copymapper</groupId>
+    <groupId>com.cordati.copymapper</groupId>
     <artifactId>copymapper-core</artifactId>
     <version>0.28.0</version>
   </dependency>
@@ -43,7 +43,7 @@ Requirements:
         <release>21</release>
         <annotationProcessorPaths>
           <path>
-            <groupId>pt.dazz.copymapper</groupId>
+            <groupId>com.cordati.copymapper</groupId>
             <artifactId>copymapper-processor</artifactId>
             <version>0.28.0</version>
           </path>
@@ -51,7 +51,7 @@ Requirements:
       </configuration>
     </plugin>
     <plugin>
-      <groupId>pt.dazz.copymapper</groupId>
+      <groupId>com.cordati.copymapper</groupId>
       <artifactId>copymapper-copybook-maven-plugin</artifactId>
       <version>0.28.0</version>
       <executions>
@@ -75,10 +75,10 @@ Requirements:
 You can also run the goal from the command line with the full coordinates:
 
 ```bash
-mvn pt.dazz.copymapper:copymapper-copybook-maven-plugin:0.28.0:generate
+mvn com.cordati.copymapper:copymapper-copybook-maven-plugin:0.28.0:generate
 ```
 
-The short form `mvn copymapper-copybook:generate` works only if `pt.dazz.copymapper` is in the `<pluginGroups>` of your `settings.xml`.
+The short form `mvn copymapper-copybook:generate` works only if `com.cordati.copymapper` is in the `<pluginGroups>` of your `settings.xml`.
 
 ## 3. The parameters
 
@@ -134,7 +134,7 @@ If the final package is not a valid Java package name, the goal logs an error fo
 ## 5. Options files
 
 Put the options of one copybook in a file `<NAME>.json` next to `<NAME>.cpy`. The file is optional.
-The file has the format of the `--config` file of the command line. See "Options file" in the [wiki](https://github.com/dazz-pt/copymapper/wiki/Copybook-generator#options-file).
+The file has the format of the `--config` file of the command line. See "Options file" in the [wiki](https://github.com/cordati/copymapper/wiki/Copybook-generator#options-file).
 
 - `package` in the file has priority over the package from the directories.
 - `lombok` in the file has priority over the `lombok` parameter.
@@ -143,7 +143,7 @@ The file has the format of the `--config` file of the command line. See "Options
 - All other options come only from the file.
 
 Mapping options such as `stripPrefixes`, `directions`, `subTypes`, and `countFields` name items of one copybook. Thus, the goal has no parameter for them. Put them in the options file.
-For example, `countFields` links a count field to a fixed table. See "Count field of a fixed table" in the [wiki](https://github.com/dazz-pt/copymapper/wiki/Copybook-generator#count-field-of-a-fixed-table).
+For example, `countFields` links a count field to a fixed table. See "Count field of a fixed table" in the [wiki](https://github.com/cordati/copymapper/wiki/Copybook-generator#count-field-of-a-fixed-table).
 
 If the file cannot be read, is not valid JSON, has an unknown key, or has a path in `copyDirs` that is not valid, the build fails. The goal logs an error line that starts with the path of the file.
 
@@ -244,7 +244,7 @@ In a corporate parent POM, declare the plugin one time in `<pluginManagement>`:
 <pluginManagement>
   <plugins>
     <plugin>
-      <groupId>pt.dazz.copymapper</groupId>
+      <groupId>com.cordati.copymapper</groupId>
       <artifactId>copymapper-copybook-maven-plugin</artifactId>
       <version>0.28.0</version>
       <executions>
@@ -263,7 +263,7 @@ Then the module with the copybooks declares only the plugin and its configuratio
 
 ```xml
 <plugin>
-  <groupId>pt.dazz.copymapper</groupId>
+  <groupId>com.cordati.copymapper</groupId>
   <artifactId>copymapper-copybook-maven-plugin</artifactId>
   <configuration>
     <packageName>com.example.mainframe</packageName>

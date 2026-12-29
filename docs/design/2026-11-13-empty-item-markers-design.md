@@ -44,7 +44,7 @@ This spec adds two markers: SPACES, and a key field that is blank or zero.
 
 ## 3. Annotation API
 
-A new enum in `pt.dazz.copymapper.annotation`:
+A new enum in `com.cordati.copymapper.annotation`:
 
 ```java
 public enum EmptyItem {
@@ -147,7 +147,7 @@ Unchanged. A subtype item is checked on the full slot (SPACES), or on the key of
 
 ## 6. Runtime API in `copymapper-core`
 
-Add a public final class `pt.dazz.copymapper.codec.EmptySlot`. It is immutable. The generated codec keeps one instance in a `static final` field for each collection with a marker other than LOW-VALUES.
+Add a public final class `com.cordati.copymapper.codec.EmptySlot`. It is immutable. The generated codec keeps one instance in a `static final` field for each collection with a marker other than LOW-VALUES.
 
 ```java
 public static EmptySlot lowValues();

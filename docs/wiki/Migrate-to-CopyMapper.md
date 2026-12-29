@@ -4,13 +4,16 @@ The release `0.28.0` is the first release with the new name. This page tells how
 The behavior of the codec, the generator, and the transports does not change.
 The names change, and two new checks help the migration (see [Errors that help the migration](#errors-that-help-the-migration)). The releases of BookMap stay on Maven Central with their old names.
 
+The release `0.28.0` used the Maven group and the base package `pt.dazz.copymapper`. From the release `0.29.0`, they are `com.cordati.copymapper`.
+To update a project from `0.28.0`, replace `pt.dazz.copymapper` with `com.cordati.copymapper` in the Java files and the build files. No other name changes.
+
 ## What changes
 
-- The Maven group `pt.dazz.bookmap` becomes `pt.dazz.copymapper`.
+- The Maven group `pt.dazz.bookmap` becomes `com.cordati.copymapper`.
 - Each module `bookmap-<suffix>` becomes `copymapper-<suffix>`. For example, `bookmap-core` becomes `copymapper-core`.
-- Each package `pt.dazz.bookmap.*` becomes `pt.dazz.copymapper.*`.
+- Each package `pt.dazz.bookmap.*` becomes `com.cordati.copymapper.*`.
 - The types with `Bookmap` in the name, the annotations, and the keys change. The tables below give each name.
-- The repository is `https://github.com/dazz-pt/copymapper`. The old address redirects to it.
+- The repository is `https://github.com/cordati/copymapper`. The old address redirects to it.
 
 ## Dependencies
 
@@ -18,9 +21,9 @@ Gradle:
 
 ```kotlin
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-core:0.28.0")
-    annotationProcessor("pt.dazz.copymapper:copymapper-processor:0.28.0")
-    testImplementation("pt.dazz.copymapper:copymapper-transport-simulator:0.28.0")
+    implementation("com.cordati.copymapper:copymapper-core:0.29.0")
+    annotationProcessor("com.cordati.copymapper:copymapper-processor:0.29.0")
+    testImplementation("com.cordati.copymapper:copymapper-transport-simulator:0.29.0")
 }
 ```
 
@@ -28,9 +31,9 @@ Maven:
 
 ```xml
 <dependency>
-  <groupId>pt.dazz.copymapper</groupId>
+  <groupId>com.cordati.copymapper</groupId>
   <artifactId>copymapper-core</artifactId>
-  <version>0.28.0</version>
+  <version>0.29.0</version>
 </dependency>
 ```
 
@@ -73,7 +76,7 @@ The attributes do not change. `@CobolValue`, `@CobolUnknown`, `Direction`, and `
 |---|---|---|
 | Spring Boot properties | `bookmap.charset`, `bookmap.max-calls`, `bookmap.transport.*` | `copymapper.charset`, `copymapper.max-calls`, `copymapper.transport.*` |
 | Spring Boot environment variables | `BOOKMAP_*` | `COPYMAPPER_*` |
-| Gradle plugin id | `pt.dazz.bookmap.copybook` | `pt.dazz.copymapper.copybook` |
+| Gradle plugin id | `pt.dazz.bookmap.copybook` | `com.cordati.copymapper.copybook` |
 | Gradle extension | `bookmap { copybooks { … } }` | `copymapper { copybooks { … } }` |
 | Maven plugin goal | `bookmap-copybook:generate` | `copymapper-copybook:generate` |
 | Maven plugin properties | `bookmap.copybook.*` | `copymapper.copybook.*` |
@@ -89,7 +92,7 @@ If you select a bean by name, for example with `@Qualifier("bookmapClient")`, ch
 
    ```bash
    find . -name '*.java' -not -path '*/build/*' -not -path '*/target/*' -exec perl -pi -e '
-     s/\bpt\.dazz\.bookmap\b/pt.dazz.copymapper/g;
+     s/\bpt\.dazz\.bookmap\b/com.cordati.copymapper/g;
      s/\bBookCollection\b/Occurs/g;
      s/\bBookOperation\b/Operation/g;
      s/\bBookField\b/Field/g;
@@ -104,14 +107,14 @@ If you select a bean by name, for example with `@Qualifier("bookmapClient")`, ch
 
    ```bash
    find . \( -name '*.gradle' -o -name '*.gradle.kts' -o -name 'pom.xml' -o -name '*.toml' -o -name 'gradle.properties' \) -not -path '*/build/*' -not -path '*/target/*' -exec perl -pi -e '
-     s/\bpt\.dazz\.bookmap\b/pt.dazz.copymapper/g;
+     s/\bpt\.dazz\.bookmap\b/com.cordati.copymapper/g;
      s/(?<=[:>"])bookmap-(core|processor|transport-simulator|transport-ctg|transport-http|transport-mq|spring-boot|copybook|copybook-cli|copybook-gradle-plugin|copybook-maven-plugin)\b/copymapper-$1/g;
      s/^(\s*)bookmap \{/$1copymapper {/;
      s/\bbookmap\.copybook\./copymapper.copybook./g;
    ' {} +
    ```
 
-   Then set the version of each CopyMapper dependency and plugin to `0.28.0`.
+   Then set the version of each CopyMapper dependency and plugin to `0.29.0`.
 4. Replace the Spring Boot properties in the configuration files and in the Java test properties:
 
    ```bash
@@ -138,7 +141,7 @@ Without this check, Spring Boot ignores the old property, and the application us
 The processor stops the build with a message such as this one:
 
 ```text
-GetOrder.note: org.springframework.data.mongodb.core.mapping.Field is not pt.dazz.copymapper.annotation.Field. Change the import.
+GetOrder.note: org.springframework.data.mongodb.core.mapping.Field is not com.cordati.copymapper.annotation.Field. Change the import.
 ```
 
-Change the import to `pt.dazz.copymapper.annotation.Field`. To prevent the problem, see "Imports in the IDE" in [Conventions](Conventions).
+Change the import to `com.cordati.copymapper.annotation.Field`. To prevent the problem, see "Imports in the IDE" in [Conventions](Conventions).

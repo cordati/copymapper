@@ -52,11 +52,11 @@ These decisions come from the author. Do not change them without the author.
 ## 4. Module and publication
 
 - New module: `copymapper-copybook-gradle-plugin`. Add it to `settings.gradle.kts`.
-- Plugin id: `pt.dazz.copymapper.copybook`.
-- Implementation class: `pt.dazz.copymapper.copybook.gradle.CopyMapperCopybookPlugin`. Package `pt.dazz.copymapper.copybook.gradle`.
+- Plugin id: `com.cordati.copymapper.copybook`.
+- Implementation class: `com.cordati.copymapper.copybook.gradle.CopyMapperCopybookPlugin`. Package `com.cordati.copymapper.copybook.gradle`.
 - The module applies `java-gradle-plugin` and declares the plugin in `gradlePlugin { plugins { ... } }`.
 - Dependencies: `implementation(project(":copymapper-copybook"))` and the Gradle API. No other runtime dependency.
-- Publication: the root build publishes the module with `com.vanniktech.maven.publish`. For this module, configure `GradlePlugin(javadocJar = JavadocJar.Javadoc(), sourcesJar = true)` instead of `JavaLibrary(...)`. The publication must contain the plugin JAR and the plugin marker artifact `pt.dazz.copymapper.copybook:pt.dazz.copymapper.copybook.gradle.plugin`. The marker artifact must have the same signing and POM data as the other modules.
+- Publication: the root build publishes the module with `com.vanniktech.maven.publish`. For this module, configure `GradlePlugin(javadocJar = JavadocJar.Javadoc(), sourcesJar = true)` instead of `JavaLibrary(...)`. The publication must contain the plugin JAR and the plugin marker artifact `com.cordati.copymapper.copybook:com.cordati.copymapper.copybook.gradle.plugin`. The marker artifact must have the same signing and POM data as the other modules.
 - Add the module to `publishedModules` in the root `build.gradle.kts` with the description "CopyMapper copybook generator Gradle plugin."
 - Add the module to the list of published JARs in `.github/workflows/release.yml` (job `publish`, step "Collect the published JARs").
 - The plugin version is the CopyMapper version. The plugin brings `copymapper-copybook` of the same version.
@@ -80,12 +80,12 @@ pluginManagement {
 ```kotlin
 plugins {
     java
-    id("pt.dazz.copymapper.copybook") version "X.Y.Z"
+    id("com.cordati.copymapper.copybook") version "X.Y.Z"
 }
 
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-core:X.Y.Z")
-    annotationProcessor("pt.dazz.copymapper:copymapper-processor:X.Y.Z")
+    implementation("com.cordati.copymapper:copymapper-core:X.Y.Z")
+    annotationProcessor("com.cordati.copymapper:copymapper-processor:X.Y.Z")
 }
 
 copymapper {
@@ -186,7 +186,7 @@ Examples, with `packageName = "com.example.mainframe"`:
 
 Add `copymapper-examples-gradle-plugin/` at the repository root. It is a standalone Gradle build, not a subproject of the root build.
 
-- `settings.gradle.kts` includes the root build twice: `pluginManagement { includeBuild("..") }` for the plugin, and a top-level `includeBuild("..")` for `copymapper-core`, `copymapper-processor`, and `copymapper-transport-simulator`. Gradle substitutes the `pt.dazz.copymapper:*` dependencies with the projects of the root build.
+- `settings.gradle.kts` includes the root build twice: `pluginManagement { includeBuild("..") }` for the plugin, and a top-level `includeBuild("..")` for `copymapper-core`, `copymapper-processor`, and `copymapper-transport-simulator`. Gradle substitutes the `com.cordati.copymapper:*` dependencies with the projects of the root build.
 - The build uses the Gradle wrapper of the root build: `./gradlew -p copymapper-examples-gradle-plugin build`.
 - Layout:
 
@@ -197,7 +197,7 @@ Add `copymapper-examples-gradle-plugin/` at the repository root. It is a standal
   src/main/copylib/ADDRESS.cpy              (a COPY member; no classes)
   ```
 
-- The base package is `pt.dazz.copymapper.examples.plugin`.
+- The base package is `com.cordati.copymapper.examples.plugin`.
 - At least one copybook uses `COPY ADDRESS`.
 - A test in the example encodes and decodes a record through `copymapper-transport-simulator`.
 - Add a step to the `build` job in `.github/workflows/release.yml`, after "Build and test": `./gradlew -p copymapper-examples-gradle-plugin build --no-daemon`.

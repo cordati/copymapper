@@ -1,4 +1,4 @@
-The plugin `pt.dazz.copymapper:copymapper-copybook-maven-plugin` runs the [copybook generator](Copybook-generator) in a Maven build.
+The plugin `com.cordati.copymapper:copymapper-copybook-maven-plugin` runs the [copybook generator](Copybook-generator) in a Maven build.
 It reads a directory tree of COBOL copybooks and writes the annotated Java classes in the phase `generate-sources`.
 The directories of the tree give the Java subpackages.
 
@@ -20,7 +20,7 @@ The plugin has the same rules as the [Gradle plugin](Copybook-generator-Gradle-p
 ## Setup
 
 The plugin is on Maven Central. A Maven mirror (for example, Nexus or Artifactory) that gives Maven Central also gives the plugin.
-Replace `<version>` with the latest version: ![Maven Central](https://img.shields.io/maven-central/v/pt.dazz.copymapper/copymapper-copybook-maven-plugin)
+Replace `<version>` with the latest version: ![Maven Central](https://img.shields.io/maven-central/v/com.cordati.copymapper/copymapper-copybook-maven-plugin)
 
 1. Add `copymapper-core`, the processor, and the plugin to `pom.xml`:
 
@@ -31,7 +31,7 @@ Replace `<version>` with the latest version: ![Maven Central](https://img.shield
 
 <dependencies>
   <dependency>
-    <groupId>pt.dazz.copymapper</groupId>
+    <groupId>com.cordati.copymapper</groupId>
     <artifactId>copymapper-core</artifactId>
     <version>${copymapper.version}</version>
   </dependency>
@@ -47,7 +47,7 @@ Replace `<version>` with the latest version: ![Maven Central](https://img.shield
         <release>21</release>
         <annotationProcessorPaths>
           <path>
-            <groupId>pt.dazz.copymapper</groupId>
+            <groupId>com.cordati.copymapper</groupId>
             <artifactId>copymapper-processor</artifactId>
             <version>${copymapper.version}</version>
           </path>
@@ -55,7 +55,7 @@ Replace `<version>` with the latest version: ![Maven Central](https://img.shield
       </configuration>
     </plugin>
     <plugin>
-      <groupId>pt.dazz.copymapper</groupId>
+      <groupId>com.cordati.copymapper</groupId>
       <artifactId>copymapper-copybook-maven-plugin</artifactId>
       <version>${copymapper.version}</version>
       <executions>
@@ -96,15 +96,15 @@ mvn generate-sources
 You can also run the goal from the command line with the full coordinates:
 
 ```bash
-mvn pt.dazz.copymapper:copymapper-copybook-maven-plugin:<version>:generate
+mvn com.cordati.copymapper:copymapper-copybook-maven-plugin:<version>:generate
 ```
 
-The short form `mvn copymapper-copybook:generate` needs Maven to find the prefix `copymapper-copybook`. Add `pt.dazz.copymapper` to the `<pluginGroups>` of your `settings.xml`:
+The short form `mvn copymapper-copybook:generate` needs Maven to find the prefix `copymapper-copybook`. Add `com.cordati.copymapper` to the `<pluginGroups>` of your `settings.xml`:
 
 ```xml
 <settings>
   <pluginGroups>
-    <pluginGroup>pt.dazz.copymapper</pluginGroup>
+    <pluginGroup>com.cordati.copymapper</pluginGroup>
   </pluginGroups>
 </settings>
 ```
@@ -367,7 +367,7 @@ In a corporate parent POM, declare the plugin one time in `<pluginManagement>`:
 <pluginManagement>
   <plugins>
     <plugin>
-      <groupId>pt.dazz.copymapper</groupId>
+      <groupId>com.cordati.copymapper</groupId>
       <artifactId>copymapper-copybook-maven-plugin</artifactId>
       <version>${copymapper.version}</version>
       <executions>
@@ -386,7 +386,7 @@ Then the module with the copybooks declares only the plugin and its configuratio
 
 ```xml
 <plugin>
-  <groupId>pt.dazz.copymapper</groupId>
+  <groupId>com.cordati.copymapper</groupId>
   <artifactId>copymapper-copybook-maven-plugin</artifactId>
   <configuration>
     <packageName>com.example.mainframe</packageName>
@@ -407,7 +407,7 @@ A module that uses the classes declares a dependency on the model module, and th
     <version>${project.version}</version>
   </dependency>
   <dependency>
-    <groupId>pt.dazz.copymapper</groupId>
+    <groupId>com.cordati.copymapper</groupId>
     <artifactId>copymapper-transport-simulator</artifactId>
     <version>${copymapper.version}</version>
     <scope>test</scope>
@@ -417,7 +417,7 @@ A module that uses the classes declares a dependency on the model module, and th
 
 ## Example project
 
-The directory [`copymapper-examples-maven-plugin`](https://github.com/dazz-pt/copymapper/tree/main/copymapper-examples-maven-plugin) is a standalone multi-module Maven build that uses the plugin:
+The directory [`copymapper-examples-maven-plugin`](https://github.com/cordati/copymapper/tree/main/copymapper-examples-maven-plugin) is a standalone multi-module Maven build that uses the plugin:
 
 ```
 copymapper-examples-maven-plugin/
@@ -452,6 +452,6 @@ copymapper-examples-maven-plugin/mvnw -B -f copymapper-examples-maven-plugin/pom
 | `copy member '...' not found: no copy directory is set` | Set `copyDirs` in the configuration or in the options file. |
 | `N input(s) have errors. See the messages above.` | Read the `[ERROR]` lines above the failure. Each line gives the file, the line, and the column. |
 | A generated file is missing, but the goal logs `The generated classes are up to date.` | Delete `target/copymapper-copybook/`, or run `mvn clean`. |
-| `No plugin found for prefix 'copymapper-copybook'` | Add `pt.dazz.copymapper` to `<pluginGroups>`, or use the full coordinates. |
+| `No plugin found for prefix 'copymapper-copybook'` | Add `com.cordati.copymapper` to `<pluginGroups>`, or use the full coordinates. |
 | The generated classes have no codec at runtime | Add `copymapper-processor` to `annotationProcessorPaths` in the module that runs the plugin. |
 | A change in a copybook has no effect | Check that the file is in `sourceDir` and matches `includes`. Run `mvn clean generate-sources` to force a new generation. |

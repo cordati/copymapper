@@ -1,4 +1,4 @@
-The plugin `pt.dazz.copymapper.copybook` runs the [copybook generator](Copybook-generator) in a Gradle build.
+The plugin `com.cordati.copymapper.copybook` runs the [copybook generator](Copybook-generator) in a Gradle build.
 It reads a directory tree of COBOL copybooks and writes the annotated Java classes before `compileJava`.
 The directories of the tree give the Java subpackages.
 
@@ -19,7 +19,7 @@ The directories of the tree give the Java subpackages.
 ## Setup
 
 The plugin is on Maven Central only. It is not on the Gradle Plugin Portal.
-Replace `<version>` with the latest version: ![Maven Central](https://img.shields.io/maven-central/v/pt.dazz.copymapper/copymapper-copybook-gradle-plugin)
+Replace `<version>` with the latest version: ![Maven Central](https://img.shields.io/maven-central/v/com.cordati.copymapper/copymapper-copybook-gradle-plugin)
 
 1. Add Maven Central to the plugin repositories in `settings.gradle.kts`:
 
@@ -37,7 +37,7 @@ pluginManagement {
 ```kotlin
 plugins {
     java
-    id("pt.dazz.copymapper.copybook") version "<version>"
+    id("com.cordati.copymapper.copybook") version "<version>"
 }
 
 repositories {
@@ -45,8 +45,8 @@ repositories {
 }
 
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-core:<version>")
-    annotationProcessor("pt.dazz.copymapper:copymapper-processor:<version>")
+    implementation("com.cordati.copymapper:copymapper-core:<version>")
+    annotationProcessor("com.cordati.copymapper:copymapper-processor:<version>")
 }
 
 copymapper {
@@ -65,7 +65,7 @@ copymapper {
 ```
 
 If your company uses a Maven mirror (for example, Nexus or Artifactory), put the mirror in `pluginManagement.repositories`.
-The plugin marker artifact is `pt.dazz.copymapper.copybook:pt.dazz.copymapper.copybook.gradle.plugin`. The mirror must give it.
+The plugin marker artifact is `com.cordati.copymapper.copybook:com.cordati.copymapper.copybook.gradle.plugin`. The mirror must give it.
 
 ## Run the task
 
@@ -293,12 +293,12 @@ The examples on this page use the Kotlin DSL. The tests of the plugin use only t
 ```groovy
 plugins {
     id 'java'
-    id 'pt.dazz.copymapper.copybook' version '<version>'
+    id 'com.cordati.copymapper.copybook' version '<version>'
 }
 
 dependencies {
-    implementation 'pt.dazz.copymapper:copymapper-core:<version>'
-    annotationProcessor 'pt.dazz.copymapper:copymapper-processor:<version>'
+    implementation 'com.cordati.copymapper:copymapper-core:<version>'
+    annotationProcessor 'com.cordati.copymapper:copymapper-processor:<version>'
 }
 
 copymapper {
@@ -315,7 +315,7 @@ The plugin generates only the classes of the `main` source set. For test copyboo
 A task that you register yourself gets no default values from the extension. Thus, set all properties. This example is not tested:
 
 ```kotlin
-import pt.dazz.copymapper.copybook.gradle.GenerateCopybookClasses
+import com.cordati.copymapper.copybook.gradle.GenerateCopybookClasses
 
 val generateTestCopybookClasses by tasks.registering(GenerateCopybookClasses::class) {
     sourceDir = layout.projectDirectory.dir("src/test/copybook")
@@ -329,13 +329,13 @@ val generateTestCopybookClasses by tasks.registering(GenerateCopybookClasses::cl
 sourceSets.test { java.srcDir(generateTestCopybookClasses) }
 
 dependencies {
-    testAnnotationProcessor("pt.dazz.copymapper:copymapper-processor:<version>")
+    testAnnotationProcessor("com.cordati.copymapper:copymapper-processor:<version>")
 }
 ```
 
 ## Example project
 
-The directory [`copymapper-examples-gradle-plugin`](https://github.com/dazz-pt/copymapper/tree/main/copymapper-examples-gradle-plugin) is a standalone build that uses the plugin:
+The directory [`copymapper-examples-gradle-plugin`](https://github.com/cordati/copymapper/tree/main/copymapper-examples-gradle-plugin) is a standalone build that uses the plugin:
 
 ```
 copymapper-examples-gradle-plugin/
@@ -359,7 +359,7 @@ It takes the plugin and the libraries from the source of the repository. Run it 
 
 | Problem | Solution |
 |---|---|
-| `Plugin [id: 'pt.dazz.copymapper.copybook', ...] was not found` | Add `mavenCentral()` to `pluginManagement.repositories` in `settings.gradle.kts`. |
+| `Plugin [id: 'com.cordati.copymapper.copybook', ...] was not found` | Add `mavenCentral()` to `pluginManagement.repositories` in `settings.gradle.kts`. |
 | `Set copymapper.copybooks.packageName.` | Set `packageName` in the extension, or `package` in each options file. |
 | `copy member '...' not found in ...` | Add the directory of the member to `copyDirs`. The search is not recursive. |
 | `copy member '...' not found: no copy directory is set` | Set `copyDirs` in the extension or in the options file. |

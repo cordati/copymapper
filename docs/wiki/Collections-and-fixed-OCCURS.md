@@ -213,7 +213,7 @@ The fixed area always has 5 slots of 14 bytes. `returnCode` is always at the sam
 - A field after a fixed collection has a fixed offset, if no variable collection comes before it.
 - The response must contain the full area, in all modes. A response that ends in the area causes a `MappingException`. To accept a response with only the used entries, set `partial = true`. See [Partial responses](#partial-responses).
 - Pagination, the reset of `OUTPUT` collections, and items with subtypes work as for a variable collection.
-- The full examples are `GetOrder`, `ListShipments`, and `ListBackorders` in `copymapper-examples`, package `pt.dazz.copymapper.examples.orders`.
+- The full examples are `GetOrder`, `ListShipments`, and `ListBackorders` in `copymapper-examples`, package `com.cordati.copymapper.examples.orders`.
 
 ## Partial responses
 
@@ -262,7 +262,7 @@ A slot is the unit. A slot with an inner collection or with a subtype item is co
 **CAUTION:** Use `partial` only for a program that sends the used entries. In LOW-VALUES, SPACES, and key mode, a response that a gateway cuts on a slot boundary gives a shorter list without an error.
 
 The CICS Transaction Gateway transport always gives the full COMMAREA. The HTTP and MQ transports give the response as the program sent it.
-The full example is `ListOpenOrders` in `copymapper-examples`, package `pt.dazz.copymapper.examples.orders`.
+The full example is `ListOpenOrders` in `copymapper-examples`, package `com.cordati.copymapper.examples.orders`.
 
 ## Nested collections
 

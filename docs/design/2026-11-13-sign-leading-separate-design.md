@@ -38,7 +38,7 @@ Non-goals:
 
 ### 3.1 The enum `Sign`
 
-A new enum in `pt.dazz.copymapper.annotation`:
+A new enum in `com.cordati.copymapper.annotation`:
 
 | Constant | COBOL clause | Bytes |
 |---|---|---|

@@ -1,4 +1,4 @@
-All exceptions are unchecked. They are in the package `pt.dazz.copymapper.exception`.
+All exceptions are unchecked. They are in the package `com.cordati.copymapper.exception`.
 
 ```
 CopyMapperException
@@ -37,7 +37,7 @@ Extend `BusinessException` for the errors that the remote program reports in the
 The example `OrderQueryException` in `copymapper-examples` does this:
 
 ```java
-import pt.dazz.copymapper.exception.BusinessException;
+import com.cordati.copymapper.exception.BusinessException;
 
 public class OrderQueryException extends BusinessException {
 

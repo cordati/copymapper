@@ -113,7 +113,7 @@ The author selected A.
 ### 5.1 Module and package
 
 - Module: `copymapper-transport-http`. Dependencies: `api(project(":copymapper-core"))`. No other runtime dependency.
-- Package `pt.dazz.copymapper.http`: `HttpTransport` and `HttpRoute`, both public. `HttpSender`, package-private (see 5.7).
+- Package `com.cordati.copymapper.http`: `HttpTransport` and `HttpRoute`, both public. `HttpSender`, package-private (see 5.7).
 
 `copymapper-core` and `copymapper-processor` do not change.
 
@@ -273,7 +273,7 @@ The transport opens no connection in `build()`. The first exchange opens the fir
 
 ```kotlin
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-transport-http:<version>")
+    implementation("com.cordati.copymapper:copymapper-transport-http:<version>")
 }
 ```
 

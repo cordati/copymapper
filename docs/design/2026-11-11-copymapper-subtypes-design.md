@@ -2,7 +2,7 @@
 
 Date: 2026-11-11
 Status: implemented in v0.2.0.
-Base package: `pt.dazz.copymapper`
+Base package: `com.cordati.copymapper`
 Parent spec: `2026-11-10-copymapper-design.md`
 
 Decisions marked **[builder call]** come from the spec author, not from the project owner. You can change them if you have a good reason. All other decisions come from the project owner.
@@ -94,7 +94,7 @@ public class SavingsAccount extends GetAccount {
 }
 ```
 
-`@SubTypes` (class, in `pt.dazz.copymapper.annotation`):
+`@SubTypes` (class, in `com.cordati.copymapper.annotation`):
 
 | Attribute | Meaning | Default |
 |---|---|---|

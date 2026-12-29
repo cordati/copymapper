@@ -1,5 +1,5 @@
-The annotations are in the package `pt.dazz.copymapper.annotation`. The processor reads them at compile time.
-The enums `Usage` and `Sign` give the COBOL storage format. They are in the package `pt.dazz.copymapper.cobol`.
+The annotations are in the package `com.cordati.copymapper.annotation`. The processor reads them at compile time.
+The enums `Usage` and `Sign` give the COBOL storage format. They are in the package `com.cordati.copymapper.cobol`.
 
 ## @Operation (class)
 
@@ -78,7 +78,7 @@ An `INPUT` field does not occupy bytes in the response area. An `OUTPUT` field d
 
 ### Converters
 
-A converter implements `pt.dazz.copymapper.convert.FieldConverter<J>`:
+A converter implements `com.cordati.copymapper.convert.FieldConverter<J>`:
 
 ```java
 public interface FieldConverter<J> {
@@ -249,7 +249,7 @@ Use `package-info.java` to set defaults for a package. The billing example does 
 
 ```java
 @Defaults(usage = Usage.COMP3, signed = true)
-package pt.dazz.copymapper.examples.billing;
+package com.cordati.copymapper.examples.billing;
 ```
 
 | Attribute | Meaning |
@@ -288,7 +288,7 @@ See [Subtypes (REDEFINES)](Subtypes-REDEFINES) for the rules and an example.
 
 ## Interfaces
 
-Two interfaces in `pt.dazz.copymapper` control the execution cycle.
+Two interfaces in `com.cordati.copymapper` control the execution cycle.
 
 ```java
 public interface Validatable {

@@ -122,7 +122,7 @@ The script downloads all dependencies into a temporary Gradle user home. Then it
 The script also runs the mutation tests, so it takes some minutes more than `./gradlew build`.
 Read the diff of the two files, and commit them with the dependency change.
 Do this also on the branch of a Dependabot pull request for Gradle.
-For more information, see "Supply-chain protection" in [RELEASING.md](https://github.com/dazz-pt/copymapper/blob/main/RELEASING.md).
+For more information, see "Supply-chain protection" in [RELEASING.md](https://github.com/cordati/copymapper/blob/main/RELEASING.md).
 
 ## Rules for the code
 
@@ -156,7 +156,7 @@ Write a design spec before a large change. Put it in `docs/design/`, with the na
 
 Put a `Status:` line under the `Date:` line of the spec. When the feature is released, change the status to `implemented in vX.Y.Z.`
 
-Start with the main design: [`2026-11-10-copymapper-design.md`](https://github.com/dazz-pt/copymapper/blob/main/docs/design/2026-11-10-copymapper-design.md).
+Start with the main design: [`2026-11-10-copymapper-design.md`](https://github.com/cordati/copymapper/blob/main/docs/design/2026-11-10-copymapper-design.md).
 
 ## Branches and pull requests
 
@@ -194,7 +194,7 @@ The `build` check runs `scripts/check-commit-authors.sh`. The check fails if a c
 
 GitHub Actions makes each release from `main`, when the maintainer runs the workflow by hand. It builds and tests the commit, publishes the modules to Maven Central, and creates the tag and the GitHub release.
 Maven Central limits the publishing volume of each organization per month, so a month has 4 releases maximum.
-See [RELEASING.md](https://github.com/dazz-pt/copymapper/blob/main/RELEASING.md) for the release cycle, the limits, and the one-time setup.
+See [RELEASING.md](https://github.com/cordati/copymapper/blob/main/RELEASING.md) for the release cycle, the limits, and the one-time setup.
 
 ### The release jobs
 
@@ -227,7 +227,7 @@ Thus, the `release` job pushes with the token of a GitHub App that the owner of 
 | Token | `actions/create-github-app-token` makes a token with only `contents: write`. The token is revoked at the end of the job. |
 
 The tag and the GitHub release use the `GITHUB_TOKEN`. Only the README push uses the token of the app.
-For the steps to create and install the app, see "6. Let the release app push the README update" in [RELEASING.md](https://github.com/dazz-pt/copymapper/blob/main/RELEASING.md).
+For the steps to create and install the app, see "6. Let the release app push the README update" in [RELEASING.md](https://github.com/cordati/copymapper/blob/main/RELEASING.md).
 
 **CAUTION:** Do not use the secret `RELEASE_APP_PRIVATE_KEY` in another job or another environment. The key can push to `main` through the bypass of the ruleset.
 
@@ -240,8 +240,8 @@ scripts/set-readme-version.sh X.Y.Z
 
 ## Edit this wiki
 
-The source of the wiki pages is the folder [`docs/wiki/`](https://github.com/dazz-pt/copymapper/tree/main/docs/wiki) in the main repository.
-The Roadmap page comes from [`ROADMAP.md`](https://github.com/dazz-pt/copymapper/blob/main/ROADMAP.md).
+The source of the wiki pages is the folder [`docs/wiki/`](https://github.com/cordati/copymapper/tree/main/docs/wiki) in the main repository.
+The Roadmap page comes from [`ROADMAP.md`](https://github.com/cordati/copymapper/blob/main/ROADMAP.md).
 A GitHub Action publishes them to the wiki after each push to `main` that changes `docs/wiki/` or `ROADMAP.md`. The Action deletes each wiki page that is not in `docs/wiki/`.
 
 1. Change the files in `docs/wiki/` or `ROADMAP.md` on a branch.

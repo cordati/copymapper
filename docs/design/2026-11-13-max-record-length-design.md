@@ -31,7 +31,7 @@ Non-goals:
 
 ### 3.1 The length
 
-The class `RecordLength` (package `pt.dazz.copymapper.copybook.map`) computes the length of a level `01` item with the existing rule of `RedefinesResolver.length`:
+The class `RecordLength` (package `com.cordati.copymapper.copybook.map`) computes the length of a level `01` item with the existing rule of `RedefinesResolver.length`:
 
 - An elementary item has the byte length of its `PIC` and its `USAGE`.
 - A group has the sum of its children. A `REDEFINES` area counts with its longest alternative.

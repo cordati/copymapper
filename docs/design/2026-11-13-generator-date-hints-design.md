@@ -2,7 +2,7 @@
 
 Date: 2026-11-13
 Status: implemented in v0.18.0.
-Issue: [#35](https://github.com/dazz-pt/copymapper/issues/35)
+Issue: [#35](https://github.com/cordati/copymapper/issues/35)
 Parent spec: `2026-11-11-copymapper-copybook-design.md`
 
 ## 1. Intent

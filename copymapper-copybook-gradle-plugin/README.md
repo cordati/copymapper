@@ -1,11 +1,11 @@
 # CopyMapper copybook Gradle plugin
 
-The plugin `pt.dazz.copymapper.copybook` runs the CopyMapper copybook generator in a Gradle build.
+The plugin `com.cordati.copymapper.copybook` runs the CopyMapper copybook generator in a Gradle build.
 It reads a directory tree of COBOL copybooks and writes the annotated Java classes before `compileJava`.
 The directories of the tree give the Java subpackages.
 
 The plugin is a thin adapter. The `copymapper-copybook` library does the parse, the mapping, and the generation.
-For the mapping rules, the options, and the limitations, see the page "Copybook generator" in the [wiki](https://github.com/dazz-pt/copymapper/wiki/Copybook-generator).
+For the mapping rules, the options, and the limitations, see the page "Copybook generator" in the [wiki](https://github.com/cordati/copymapper/wiki/Copybook-generator).
 For Maven builds, use the [Maven plugin](../copymapper-copybook-maven-plugin/README.md). It has the same rules.
 
 ## 1. What the plugin does
@@ -35,7 +35,7 @@ Apply the plugin and add the CopyMapper libraries in `build.gradle.kts`. Use the
 ```kotlin
 plugins {
     java
-    id("pt.dazz.copymapper.copybook") version "0.28.0"
+    id("com.cordati.copymapper.copybook") version "0.28.0"
 }
 
 repositories {
@@ -43,8 +43,8 @@ repositories {
 }
 
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-core:0.28.0")
-    annotationProcessor("pt.dazz.copymapper:copymapper-processor:0.28.0")
+    implementation("com.cordati.copymapper:copymapper-core:0.28.0")
+    annotationProcessor("com.cordati.copymapper:copymapper-processor:0.28.0")
 }
 
 copymapper {
@@ -56,7 +56,7 @@ copymapper {
 ```
 
 If your company uses a Maven mirror (for example, Nexus or Artifactory), put the mirror in `pluginManagement.repositories`.
-The plugin marker artifact is `pt.dazz.copymapper.copybook:pt.dazz.copymapper.copybook.gradle.plugin`. The mirror must give it.
+The plugin marker artifact is `com.cordati.copymapper.copybook:com.cordati.copymapper.copybook.gradle.plugin`. The mirror must give it.
 
 ## 3. The DSL
 
@@ -126,7 +126,7 @@ Examples, with `packageName = "com.example.mainframe"`:
 ## 5. Options files
 
 Put the options of one copybook in a file `<NAME>.json` next to `<NAME>.cpy`. The file is optional.
-The file has the format of the `--config` file of the command line. See "Options file" in the [wiki](https://github.com/dazz-pt/copymapper/wiki/Copybook-generator#options-file).
+The file has the format of the `--config` file of the command line. See "Options file" in the [wiki](https://github.com/cordati/copymapper/wiki/Copybook-generator#options-file).
 
 ```
 src/main/copybook/billing/GET-INVOICE.cpy
@@ -142,7 +142,7 @@ These rules apply:
 - All other options come only from the file. Without a file, the plugin uses the defaults of the generator.
 
 Mapping options such as `stripPrefixes`, `directions`, `subTypes`, and `countFields` name items of one copybook. Thus, the plugin has no property for them. Put them in the options file.
-For example, `countFields` links a count field to a fixed table. See "Count field of a fixed table" in the [wiki](https://github.com/dazz-pt/copymapper/wiki/Copybook-generator#count-field-of-a-fixed-table).
+For example, `countFields` links a count field to a fixed table. See "Count field of a fixed table" in the [wiki](https://github.com/cordati/copymapper/wiki/Copybook-generator#count-field-of-a-fixed-table).
 
 If the file cannot be read, is not valid JSON, has an unknown key, or has a path in `copyDirs` that is not valid, the build fails. The task logs an error line that starts with the path of the file.
 

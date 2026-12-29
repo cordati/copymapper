@@ -81,7 +81,7 @@ public abstract class StatementEntry {
 }
 ```
 
-The full example is in `copymapper-examples`, package `pt.dazz.copymapper.examples.accounts`.
+The full example is in `copymapper-examples`, package `com.cordati.copymapper.examples.accounts`.
 
 ## Test with the simulator
 

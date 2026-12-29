@@ -200,7 +200,7 @@ There is one exception: a zero that writes as all spaces (section 5.3 with `Z` o
 
 ### 8.1 One engine in the core
 
-A new public class `pt.dazz.copymapper.codec.EditedPicture` holds the parsed picture and the editing rules.
+A new public class `com.cordati.copymapper.codec.EditedPicture` holds the parsed picture and the editing rules.
 
 - `EditedPicture.parse(String picture, boolean blankWhenZero)` checks the grammar and gives the instance. It throws `IllegalArgumentException` with the messages of section 9.
 - `isEdited(String picture)` tells if a picture has an edit symbol.
