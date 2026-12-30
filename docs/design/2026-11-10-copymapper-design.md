@@ -2,7 +2,7 @@
 
 Date: 2026-11-10
 Status: implemented in v0.1.0.
-Base package: `pt.dazz.copymapper`
+Base package: `com.cordati.copymapper`
 
 Decisions marked **[builder call]** come from the spec author, not from the project owner. You can change them if you have a good reason.
 
@@ -113,7 +113,7 @@ The POJOs can use Lombok to generate getters and setters. See 5.5.
 
 ### 4.11 Names
 
-Framework name: `copymapper`. Package: `pt.dazz.copymapper`. The annotations have neutral names (no "Cics").
+Framework name: `copymapper`. Package: `com.cordati.copymapper`. The annotations have neutral names (no "Cics").
 
 ### 4.12 Convention over configuration
 
@@ -274,7 +274,7 @@ The operation class must be public, not abstract, not generic, not a record, and
 
 **Records** are not supported. The POJO is mutable: the response and the restart change it.
 
-**Registration.** The processor generates the entries in `META-INF/services/pt.dazz.copymapper.spi.BookCodec`. As AutoService does, it reads the existing file, merges the names, and removes names of types that no longer exist. Thus, an incremental compile does not lose codecs. The `BookCodecRegistry` in the core loads them with `ServiceLoader` and keeps an index by class.
+**Registration.** The processor generates the entries in `META-INF/services/com.cordati.copymapper.spi.BookCodec`. As AutoService does, it reads the existing file, merges the names, and removes names of types that no longer exist. Thus, an incremental compile does not lose codecs. The `BookCodecRegistry` in the core loads them with `ServiceLoader` and keeps an index by class.
 
 **Compile errors.** The processor reports these errors:
 - duplicate `order` in the class hierarchy;

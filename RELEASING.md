@@ -26,11 +26,12 @@ The `release` job runs only after a successful `publish` job. Thus, each GitHub 
 The `release` job does not wait for the `attest` job. If the `attest` job fails, run the failed job again from the workflow run page.
 Do this before the end of the 7-day retention of the `maven-central-files` artifact.
 
-These modules go to Maven Central with the group `pt.dazz.copymapper`:
+These modules go to Maven Central with the group `com.cordati.copymapper`:
 `copymapper-core`, `copymapper-processor`, `copymapper-transport-simulator`, `copymapper-transport-ctg`, `copymapper-transport-http`, `copymapper-transport-mq`, `copymapper-spring-boot`,
 `copymapper-copybook`, `copymapper-runtime`, `copymapper-copybook-cli`, `copymapper-copybook-gradle-plugin`, and `copymapper-copybook-maven-plugin`.
 The examples are not published.
 The releases until `0.27.0` used the group `pt.dazz.bookmap` and the module names `bookmap-*`. These releases stay on Maven Central.
+The release `0.28.0` used the group `pt.dazz.copymapper`. It also stays on Maven Central.
 
 ## One-time setup
 
@@ -39,8 +40,8 @@ Do these steps before the first release. The `publish` job stops with an error i
 ### 1. Create a Sonatype Central account
 
 1. Go to <https://central.sonatype.com> and create an account.
-2. Open **Namespaces** and add the namespace `pt.dazz`.
-3. Sonatype shows a verification key. Add a DNS `TXT` record with this key to the domain `dazz.pt`.
+2. Open **Namespaces** and add the namespace `com.cordati`.
+3. Sonatype shows a verification key. Add a DNS `TXT` record with this key to the domain `cordati.com`.
 4. Wait until the namespace shows **Verified**.
 
 ### 2. Create a Sonatype user token
@@ -79,7 +80,7 @@ Use the `hkps://` form: some networks block the default HKP port 11371.
 The `publish` job uses the GitHub environment `maven-central`. Its secrets are visible only to that job.
 
 ```bash
-gh api --method PUT repos/dazz-pt/copymapper/environments/maven-central
+gh api --method PUT repos/cordati/copymapper/environments/maven-central
 ```
 
 Optional: add yourself as a required reviewer. Then each publication waits for your approval.
@@ -116,7 +117,7 @@ Create the app:
 
 1. Open **Settings** (of your account) > **Developer settings** > **GitHub Apps** > **New GitHub App**.
 2. Set **GitHub App name** to a unique name, for example `copymapper-release-<your-login>`.
-3. Set **Homepage URL** to `https://github.com/dazz-pt/copymapper`.
+3. Set **Homepage URL** to `https://github.com/cordati/copymapper`.
 4. In **Webhook**, clear **Active**.
 5. In **Repository permissions**, set **Contents** to **Read and write**. Keep all other permissions at **No access**.
 6. In **Where can this GitHub App be installed?**, select **Only on this account**.
@@ -138,7 +139,7 @@ Give the app to the `release` job. The `readme-update` environment holds the set
 13. Create the environment, then set the Client ID as an environment variable:
 
 ```bash
-gh api --method PUT repos/dazz-pt/copymapper/environments/readme-update
+gh api --method PUT repos/cordati/copymapper/environments/readme-update
 ```
 
 ```bash

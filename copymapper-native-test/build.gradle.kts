@@ -14,13 +14,13 @@ java {
 }
 
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-core")
-    implementation("pt.dazz.copymapper:copymapper-transport-simulator")
-    annotationProcessor("pt.dazz.copymapper:copymapper-processor")
+    implementation("com.cordati.copymapper:copymapper-core")
+    implementation("com.cordati.copymapper:copymapper-transport-simulator")
+    annotationProcessor("com.cordati.copymapper:copymapper-processor")
 }
 
 application {
-    mainClass = "pt.dazz.copymapper.nativetest.NativeSmokeTest"
+    mainClass = "com.cordati.copymapper.nativetest.NativeSmokeTest"
 }
 
 graalvmNative {

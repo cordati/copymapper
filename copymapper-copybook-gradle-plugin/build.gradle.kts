@@ -9,8 +9,8 @@ dependencies {
 gradlePlugin {
     plugins {
         create("copymapperCopybook") {
-            id = "pt.dazz.copymapper.copybook"
-            implementationClass = "pt.dazz.copymapper.copybook.gradle.CopyMapperCopybookPlugin"
+            id = "com.cordati.copymapper.copybook"
+            implementationClass = "com.cordati.copymapper.copybook.gradle.CopyMapperCopybookPlugin"
             displayName = "CopyMapper copybook generator"
             description = "Generates CopyMapper classes from COBOL copybooks."
         }

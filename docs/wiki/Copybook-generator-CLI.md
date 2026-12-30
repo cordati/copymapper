@@ -8,17 +8,17 @@ Use it in scaffold mode, in a CI pipeline, or from a build tool that has no Copy
 ## Installation
 
 The command line is one executable JAR with all dependencies: `copymapper-copybook-cli-<version>-all.jar`.
-Replace `<version>` with the latest version: ![Maven Central](https://img.shields.io/maven-central/v/pt.dazz.copymapper/copymapper-copybook-cli)
+Replace `<version>` with the latest version: ![Maven Central](https://img.shields.io/maven-central/v/com.cordati.copymapper/copymapper-copybook-cli)
 
 Get the JAR from one of these places:
 
-- The assets of the [GitHub release](https://github.com/dazz-pt/copymapper/releases).
-- Maven Central, with the coordinates `pt.dazz.copymapper:copymapper-copybook-cli:<version>` and the classifier `all`.
+- The assets of the [GitHub release](https://github.com/cordati/copymapper/releases).
+- Maven Central, with the coordinates `com.cordati.copymapper:copymapper-copybook-cli:<version>` and the classifier `all`.
 
 Download it from Maven Central:
 
 ```bash
-curl -fLO https://repo1.maven.org/maven2/pt/dazz/copymapper/copymapper-copybook-cli/<version>/copymapper-copybook-cli-<version>-all.jar
+curl -fLO https://repo1.maven.org/maven2/com/cordati/copymapper/copymapper-copybook-cli/<version>/copymapper-copybook-cli-<version>-all.jar
 ```
 
 Make a short command (optional, Linux and macOS):
@@ -165,7 +165,7 @@ For exit code 2, the command writes `error: <message>` and then `Run copymapper-
 
 ## Examples
 
-Most examples use the copybooks of [`copymapper-examples-gradle-plugin`](https://github.com/dazz-pt/copymapper/tree/main/copymapper-examples-gradle-plugin/src/main). The example of a `REDEFINES` direction shows its own copybook.
+Most examples use the copybooks of [`copymapper-examples-gradle-plugin`](https://github.com/cordati/copymapper/tree/main/copymapper-examples-gradle-plugin/src/main). The example of a `REDEFINES` direction shows its own copybook.
 
 ### Generate the classes of one copybook
 
@@ -329,13 +329,13 @@ Use the [Gradle plugin](Copybook-generator-Gradle-plugin) instead, if possible.
 val copybookGenerator: Configuration by configurations.creating
 
 dependencies {
-    copybookGenerator("pt.dazz.copymapper:copymapper-copybook-cli:<version>")
+    copybookGenerator("com.cordati.copymapper:copymapper-copybook-cli:<version>")
 }
 
 val generateGetOrder = tasks.register<JavaExec>("generateGetOrder") {
     val outputDir = layout.buildDirectory.dir("generated/sources/copybook/GET-ORDER")
     classpath = copybookGenerator
-    mainClass = "pt.dazz.copymapper.copybook.cli.Main"
+    mainClass = "com.cordati.copymapper.copybook.cli.Main"
     inputs.file("src/main/copybook/GET-ORDER.cpy")
     outputs.dir(outputDir)
     doFirst { delete(outputDir) }
@@ -347,15 +347,15 @@ val generateGetOrder = tasks.register<JavaExec>("generateGetOrder") {
 sourceSets.main { java.srcDir(generateGetOrder) }
 ```
 
-The full build file is [`copymapper-examples/build.gradle.kts`](https://github.com/dazz-pt/copymapper/blob/main/copymapper-examples/build.gradle.kts).
+The full build file is [`copymapper-examples/build.gradle.kts`](https://github.com/cordati/copymapper/blob/main/copymapper-examples/build.gradle.kts).
 
 ## Java API
 
-The library `copymapper-copybook` has the same steps as a Java API. The entry point is `pt.dazz.copymapper.copybook.Copybooks`.
+The library `copymapper-copybook` has the same steps as a Java API. The entry point is `com.cordati.copymapper.copybook.Copybooks`.
 
 ```kotlin
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-copybook:<version>")
+    implementation("com.cordati.copymapper:copymapper-copybook:<version>")
 }
 ```
 

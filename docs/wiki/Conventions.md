@@ -48,7 +48,7 @@ The billing package shows `@Defaults` with a Lombok class. The package sets `COM
 
 ```java
 @Defaults(usage = Usage.COMP3, signed = true)
-package pt.dazz.copymapper.examples.billing;
+package com.cordati.copymapper.examples.billing;
 ```
 
 Both numeric fields get `COMP3` from the package defaults, because their `pic` has no usage clause. `amount` gets its sign from the `pic`. `tax` gets its sign from the package defaults.
@@ -79,7 +79,7 @@ The auto-import of the IDE can select the wrong type. Most wrong imports do not 
 The processor also stops the build if a class that it maps has an annotation of another library with the name `Field`, `Occurs`, `Group`, `SubTypes`, or `Defaults`:
 
 ```text
-GetOrder.note: org.springframework.data.mongodb.core.mapping.Field is not pt.dazz.copymapper.annotation.Field. Change the import.
+GetOrder.note: org.springframework.data.mongodb.core.mapping.Field is not com.cordati.copymapper.annotation.Field. Change the import.
 ```
 
 To prevent the wrong import, exclude the other types from the auto-import of the IDE:

@@ -2,7 +2,7 @@
 
 Date: 2026-11-11
 Status: implemented in v0.3.0.
-Base package: `pt.dazz.copymapper`
+Base package: `com.cordati.copymapper`
 Parent spec: `2026-11-10-copymapper-design.md`
 Related spec: `2026-11-11-copymapper-copybook-design.md` (the copybook generator needs this feature)
 

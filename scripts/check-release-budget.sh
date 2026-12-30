@@ -4,7 +4,7 @@
 # release size, and release count). See "Maven Central limits" in RELEASING.md.
 #
 # Usage: scripts/check-release-budget.sh <repository> <maximum> [month]   (default month: the current UTC month)
-# Example: scripts/check-release-budget.sh dazz-pt/copymapper 4 2026-12
+# Example: scripts/check-release-budget.sh cordati/copymapper 4 2026-12
 #
 # The script counts the published GitHub releases (not the drafts) of the repository in the month.
 # Each GitHub release of this repository is also a release on Maven Central.

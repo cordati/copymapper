@@ -85,8 +85,8 @@ The author selected the COMMAREA only. Rejected for this version: the COMMAREA a
 ### 5.1 Module and packages
 
 - Module: `copymapper-transport-ctg`. Dependencies: `api(project(":copymapper-core"))`. No other runtime dependency.
-- Package `pt.dazz.copymapper.ctg`: `CtgTransport`, `CtgRoute`, `EciConnector`, `EciConnection`, `EciCall`, `EciReply`.
-- Package `pt.dazz.copymapper.ctg.ibm`: `JavaGatewayConnector`, the adapter to the IBM library. It is the only class that names an IBM class.
+- Package `com.cordati.copymapper.ctg`: `CtgTransport`, `CtgRoute`, `EciConnector`, `EciConnection`, `EciCall`, `EciReply`.
+- Package `com.cordati.copymapper.ctg.ibm`: `JavaGatewayConnector`, the adapter to the IBM library. It is the only class that names an IBM class.
 - Source set `ctgStub` of the same module: the stub of `com.ibm.ctg.client`. See 5.7.
 
 `copymapper-core` and `copymapper-processor` do not change.
@@ -250,7 +250,7 @@ The transport opens no connection in `build()`. The first exchange opens the fir
 
 ```kotlin
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-transport-ctg:<version>")
+    implementation("com.cordati.copymapper:copymapper-transport-ctg:<version>")
     runtimeOnly(files("libs/ctgclient.jar"))   // or the artifact in your internal repository
 }
 ```

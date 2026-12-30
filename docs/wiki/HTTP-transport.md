@@ -12,14 +12,14 @@ For the other transports and a comparison, see [Transports and simulator](Transp
 
 ```kotlin
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-transport-http:<version>")
-    annotationProcessor("pt.dazz.copymapper:copymapper-processor:<version>")
+    implementation("com.cordati.copymapper:copymapper-transport-http:<version>")
+    annotationProcessor("com.cordati.copymapper:copymapper-processor:<version>")
 }
 ```
 
 ```xml
 <dependency>
-  <groupId>pt.dazz.copymapper</groupId>
+  <groupId>com.cordati.copymapper</groupId>
   <artifactId>copymapper-transport-http</artifactId>
   <version>${copymapper.version}</version>
 </dependency>

@@ -6,7 +6,7 @@ The processor did not generate a codec, or the codec is not on the classpath.
 1. Add `copymapper-processor` to `annotationProcessor` (Gradle) or to `annotationProcessorPaths` (Maven), not to the normal dependencies.
 2. Make sure that the class has `@Operation`.
 3. Look for the class `<Class>_BookCodec` in the generated sources of the build.
-4. Look for the file `META-INF/services/pt.dazz.copymapper.spi.BookCodec` in the output of the build.
+4. Look for the file `META-INF/services/com.cordati.copymapper.spi.BookCodec` in the output of the build.
 
 The client uses the exact class of the object. A subclass without its own `@Operation` has no codec, unless it is in the `@SubTypes` list of its base class.
 
@@ -121,4 +121,4 @@ See [Copybook generator](Copybook-generator#scaffold-mode-and-build-mode).
 
 ## Where do I report a problem?
 
-Open an issue in the [GitHub repository](https://github.com/dazz-pt/copymapper/issues).
+Open an issue in the [GitHub repository](https://github.com/cordati/copymapper/issues).

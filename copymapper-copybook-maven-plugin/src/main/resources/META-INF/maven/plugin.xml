@@ -5,7 +5,7 @@
 <plugin>
   <name>CopyMapper copybook Maven plugin</name>
   <description>Generates CopyMapper classes from COBOL copybooks.</description>
-  <groupId>pt.dazz.copymapper</groupId>
+  <groupId>com.cordati.copymapper</groupId>
   <artifactId>copymapper-copybook-maven-plugin</artifactId>
   <version>@pluginVersion@</version>
   <goalPrefix>copymapper-copybook</goalPrefix>
@@ -24,7 +24,7 @@
       <requiresOnline>false</requiresOnline>
       <inheritedByDefault>true</inheritedByDefault>
       <phase>generate-sources</phase>
-      <implementation>pt.dazz.copymapper.copybook.maven.GenerateMojo</implementation>
+      <implementation>com.cordati.copymapper.copybook.maven.GenerateMojo</implementation>
       <language>java</language>
       <instantiationStrategy>per-lookup</instantiationStrategy>
       <executionStrategy>once-per-session</executionStrategy>

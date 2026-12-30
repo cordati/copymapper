@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/dazz-pt/copymapper/main/docs/assets/copymapper-logo-light.svg" alt="CopyMapper" width="470">
+  <img src="https://raw.githubusercontent.com/cordati/copymapper/main/docs/assets/copymapper-logo-light.svg" alt="CopyMapper" width="470">
 </p>
 
 <p align="center">
@@ -7,9 +7,9 @@
 </p>
 
 <p align="center">
-  <a href="https://central.sonatype.com/namespace/pt.dazz.copymapper"><img alt="Maven Central" src="https://img.shields.io/maven-central/v/pt.dazz.copymapper/copymapper-core"></a>
+  <a href="https://central.sonatype.com/namespace/com.cordati.copymapper"><img alt="Maven Central" src="https://img.shields.io/maven-central/v/com.cordati.copymapper/copymapper-core"></a>
   <img alt="Java 21" src="https://img.shields.io/badge/Java-21-0f62fe">
-  <a href="https://github.com/dazz-pt/copymapper/blob/main/LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <a href="https://github.com/cordati/copymapper/blob/main/LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 
 # CopyMapper
@@ -18,7 +18,7 @@ CopyMapper maps COBOL copybooks (COMMAREA layouts) to Java classes. You add anno
 A compile-time annotation processor generates the codec. The runtime does not use reflection on your classes.
 
 CopyMapper needs Java 21. The core and processor modules have no dependency on Spring or on any middleware library.
-The base package is `pt.dazz.copymapper`. The license is MIT.
+The base package is `com.cordati.copymapper`. The license is MIT.
 
 Before `0.28.0`, the library had the name BookMap. To update a project, see [Migrate to CopyMapper](Migrate-to-CopyMapper).
 
@@ -73,7 +73,7 @@ Before `0.28.0`, the library had the name BookMap. To update a project, see [Mig
 | `copymapper-copybook` | The copybook generator library: parser, model, JSON form, and Java generator. |
 | `copymapper-runtime` | The mapping spec runtime: the layout compiler and its open decisions. |
 | `copymapper-copybook-cli` | The command line of the copybook generator. |
-| `copymapper-copybook-gradle-plugin` | The Gradle plugin of the copybook generator (`pt.dazz.copymapper.copybook`). |
+| `copymapper-copybook-gradle-plugin` | The Gradle plugin of the copybook generator (`com.cordati.copymapper.copybook`). |
 | `copymapper-copybook-maven-plugin` | The Maven plugin of the copybook generator (goal `generate`). |
 | `copymapper-examples` | Working examples. This wiki uses them. |
 | `copymapper-examples-gradle-plugin` | A standalone build that uses the Gradle plugin. |
@@ -100,4 +100,4 @@ GitHub Actions builds each release and publishes it to Maven Central.
 The build enforces 100% line and branch coverage for all modules except the examples.
 CopyMapper has transports for the [CICS Transaction Gateway](CICS-Transaction-Gateway), for [HTTP](HTTP-transport), and for [IBM MQ](IBM-MQ). The transport SPI accepts more transports without a change to the core.
 
-CopyMapper is licensed under the [MIT License](https://github.com/dazz-pt/copymapper/blob/main/LICENSE). Copyright (c) 2026 Alexandre Lima.
+CopyMapper is licensed under the [MIT License](https://github.com/cordati/copymapper/blob/main/LICENSE). Copyright (c) 2026 Alexandre Lima.

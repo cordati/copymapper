@@ -103,8 +103,8 @@ The author selected A.
 ### 5.1 Module and packages
 
 - Module: `copymapper-transport-mq`. Dependencies: `api(project(":copymapper-core"))` and `api("jakarta.jms:jakarta.jms-api:3.1.0")`. No other runtime dependency.
-- Package `pt.dazz.copymapper.mq`: `MqTransport`, `MqRoute`, `MqCorrelation`, `MqConnector`, `MqSession`, `MqRequest`, `MqException`, `MqFailure`.
-- Package `pt.dazz.copymapper.mq.jms`: `JmsConnector`, the adapter to Jakarta Messaging. It is the only class that names a `jakarta.jms` class.
+- Package `com.cordati.copymapper.mq`: `MqTransport`, `MqRoute`, `MqCorrelation`, `MqConnector`, `MqSession`, `MqRequest`, `MqException`, `MqFailure`.
+- Package `com.cordati.copymapper.mq.jms`: `JmsConnector`, the adapter to Jakarta Messaging. It is the only class that names a `jakarta.jms` class.
 
 `copymapper-core` and `copymapper-processor` do not change.
 
@@ -281,7 +281,7 @@ A reply with the format `MQFMT_NONE` comes as a `BytesMessage`, without a charac
 
 ```kotlin
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-transport-mq:<version>")
+    implementation("com.cordati.copymapper:copymapper-transport-mq:<version>")
     runtimeOnly("com.ibm.mq:com.ibm.mq.jakarta.client:9.4.3.0")   // IBM license
 }
 ```

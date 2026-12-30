@@ -18,11 +18,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/dazz-pt/copymapper/wiki">Wiki</a> ·
-  <a href="https://github.com/dazz-pt/copymapper/wiki/Getting-started">Getting started</a> ·
-  <a href="https://github.com/dazz-pt/copymapper/wiki/Annotations-reference">Annotations</a> ·
-  <a href="https://github.com/dazz-pt/copymapper/wiki/Transports-and-simulator">Transports</a> ·
-  <a href="https://github.com/dazz-pt/copymapper/wiki/Copybook-generator">Copybook generator</a> ·
+  <a href="https://github.com/cordati/copymapper/wiki">Wiki</a> ·
+  <a href="https://github.com/cordati/copymapper/wiki/Getting-started">Getting started</a> ·
+  <a href="https://github.com/cordati/copymapper/wiki/Annotations-reference">Annotations</a> ·
+  <a href="https://github.com/cordati/copymapper/wiki/Transports-and-simulator">Transports</a> ·
+  <a href="https://github.com/cordati/copymapper/wiki/Copybook-generator">Copybook generator</a> ·
   <a href="ROADMAP.md">Roadmap</a>
 </p>
 
@@ -33,9 +33,9 @@ A compile-time annotation processor generates the codec. The runtime does not us
 
 CopyMapper needs Java 21. The core and processor modules have no dependency on Spring or on any middleware library.
 
-The full documentation is in the **[wiki](https://github.com/dazz-pt/copymapper/wiki)**.
+The full documentation is in the **[wiki](https://github.com/cordati/copymapper/wiki)**.
 
-Before `0.28.0`, the library had the name BookMap. To update a project, see [Migrate to CopyMapper](https://github.com/dazz-pt/copymapper/wiki/Migrate-to-CopyMapper).
+Before `0.28.0`, the library had the name BookMap. To update a project, see [Migrate to CopyMapper](https://github.com/cordati/copymapper/wiki/Migrate-to-CopyMapper).
 
 ## Why CopyMapper
 
@@ -49,15 +49,15 @@ Before `0.28.0`, the library had the name BookMap. To update a project, see [Mig
 
 ## Installation
 
-The group is `pt.dazz.copymapper` and the version is `0.28.0`. The modules are on Maven Central.
+The group is `com.cordati.copymapper` and the version is `0.28.0`. The modules are on Maven Central.
 
 Gradle:
 
 ```kotlin
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-core:0.28.0")
-    annotationProcessor("pt.dazz.copymapper:copymapper-processor:0.28.0")
-    testImplementation("pt.dazz.copymapper:copymapper-transport-simulator:0.28.0")
+    implementation("com.cordati.copymapper:copymapper-core:0.28.0")
+    annotationProcessor("com.cordati.copymapper:copymapper-processor:0.28.0")
+    testImplementation("com.cordati.copymapper:copymapper-transport-simulator:0.28.0")
 }
 ```
 
@@ -65,14 +65,14 @@ Maven:
 
 ```xml
 <dependency>
-  <groupId>pt.dazz.copymapper</groupId>
+  <groupId>com.cordati.copymapper</groupId>
   <artifactId>copymapper-core</artifactId>
   <version>0.28.0</version>
 </dependency>
 ```
 
 With Maven, add `copymapper-processor` to the `annotationProcessorPaths` of the `maven-compiler-plugin`.
-See [Getting started](https://github.com/dazz-pt/copymapper/wiki/Getting-started) for Lombok, charsets, and the client builder.
+See [Getting started](https://github.com/cordati/copymapper/wiki/Getting-started) for Lombok, charsets, and the client builder.
 
 ### Verify an artifact
 
@@ -83,23 +83,36 @@ Use the [GitHub CLI](https://cli.github.com/) to verify a file. Sign in with `gh
 The download path and the command depend on the release.
 The repository moved from `ajlima/bookmap` to `dazz-pt/copymapper` after the release `0.26.0`.
 The library changed its name from BookMap to CopyMapper in the release `0.28.0`.
+After this release, the organization `dazz-pt` changed its name to `cordati`, and the Maven group changed to `com.cordati.copymapper`.
+An attestation keeps the name that the repository had at the time of the release.
 
 | Releases | Group and file | Identity of the workflow |
 |---|---|---|
 | `0.26.0` and earlier | `pt.dazz.bookmap`, `bookmap-core-X.Y.Z.jar` | `--owner ajlima`, workflow of `ajlima/bookmap` |
 | `0.27.0` | `pt.dazz.bookmap`, `bookmap-core-X.Y.Z.jar` | `--repo dazz-pt/copymapper` |
-| `0.28.0` and later | `pt.dazz.copymapper`, `copymapper-core-X.Y.Z.jar` | `--repo dazz-pt/copymapper` |
+| `0.28.0` | `pt.dazz.copymapper`, `copymapper-core-X.Y.Z.jar` | `--repo dazz-pt/copymapper` |
+| `0.29.0` and later | `com.cordati.copymapper`, `copymapper-core-X.Y.Z.jar` | `--repo cordati/copymapper` |
 
 Replace `X.Y.Z` with the version.
 
-For the release `0.28.0` and each later release:
+For the release `0.29.0` and each later release:
 
 ```bash
-curl -fsSLO https://repo1.maven.org/maven2/pt/dazz/copymapper/copymapper-core/X.Y.Z/copymapper-core-X.Y.Z.jar
+curl -fsSLO https://repo1.maven.org/maven2/com/cordati/copymapper/copymapper-core/X.Y.Z/copymapper-core-X.Y.Z.jar
 ```
 
 ```bash
-gh attestation verify copymapper-core-X.Y.Z.jar --repo dazz-pt/copymapper --signer-workflow dazz-pt/copymapper/.github/workflows/release.yml
+gh attestation verify copymapper-core-X.Y.Z.jar --repo cordati/copymapper --signer-workflow cordati/copymapper/.github/workflows/release.yml
+```
+
+For the release `0.28.0`:
+
+```bash
+curl -fsSLO https://repo1.maven.org/maven2/pt/dazz/copymapper/copymapper-core/0.28.0/copymapper-core-0.28.0.jar
+```
+
+```bash
+gh attestation verify copymapper-core-0.28.0.jar --repo dazz-pt/copymapper --signer-workflow dazz-pt/copymapper/.github/workflows/release.yml
 ```
 
 For the release `0.27.0`:
@@ -219,10 +232,10 @@ Gradle:
 
 ```kotlin
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-transport-ctg:0.28.0")       // includes copymapper-core
-    annotationProcessor("pt.dazz.copymapper:copymapper-processor:0.28.0")
+    implementation("com.cordati.copymapper:copymapper-transport-ctg:0.28.0")       // includes copymapper-core
+    annotationProcessor("com.cordati.copymapper:copymapper-processor:0.28.0")
     runtimeOnly(files("libs/ctgclient.jar"))                             // or the artifact in your company repository
-    testImplementation("pt.dazz.copymapper:copymapper-transport-simulator:0.28.0")
+    testImplementation("com.cordati.copymapper:copymapper-transport-simulator:0.28.0")
 }
 ```
 
@@ -230,7 +243,7 @@ Maven:
 
 ```xml
 <dependency>
-  <groupId>pt.dazz.copymapper</groupId>
+  <groupId>com.cordati.copymapper</groupId>
   <artifactId>copymapper-transport-ctg</artifactId>
   <version>0.28.0</version>
 </dependency>
@@ -299,9 +312,9 @@ Add `copymapper-spring-boot` and the CTG transport:
 
 ```kotlin
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-spring-boot:0.28.0")
-    implementation("pt.dazz.copymapper:copymapper-transport-ctg:0.28.0")
-    annotationProcessor("pt.dazz.copymapper:copymapper-processor:0.28.0")
+    implementation("com.cordati.copymapper:copymapper-spring-boot:0.28.0")
+    implementation("com.cordati.copymapper:copymapper-transport-ctg:0.28.0")
+    annotationProcessor("com.cordati.copymapper:copymapper-processor:0.28.0")
     runtimeOnly(files("libs/ctgclient.jar"))
 }
 ```
@@ -341,9 +354,9 @@ class OrderService {
 
 **CAUTION:** Do not write the password as a plain value in `application.properties`. Each person who can read the repository can then read the password.
 
-See [Spring Boot](https://github.com/dazz-pt/copymapper/wiki/Spring-Boot#cics-transaction-gateway) for all properties, the secrets, and the customizer.
-For an HTTP endpoint, set `copymapper.transport.type=http` and the `copymapper.transport.http.*` properties. See [Spring Boot](https://github.com/dazz-pt/copymapper/wiki/Spring-Boot#http).
-For IBM MQ, set `copymapper.transport.type=mq` and the `copymapper.transport.mq.*` properties. See [Spring Boot](https://github.com/dazz-pt/copymapper/wiki/Spring-Boot#ibm-mq).
+See [Spring Boot](https://github.com/cordati/copymapper/wiki/Spring-Boot#cics-transaction-gateway) for all properties, the secrets, and the customizer.
+For an HTTP endpoint, set `copymapper.transport.type=http` and the `copymapper.transport.http.*` properties. See [Spring Boot](https://github.com/cordati/copymapper/wiki/Spring-Boot#http).
+For IBM MQ, set `copymapper.transport.type=mq` and the `copymapper.transport.mq.*` properties. See [Spring Boot](https://github.com/cordati/copymapper/wiki/Spring-Boot#ibm-mq).
 
 ### 7. Test without CICS
 
@@ -361,45 +374,45 @@ simulator.register(GetCustomerOrders.class, call -> {
 });
 ```
 
-See [Transports and simulator](https://github.com/dazz-pt/copymapper/wiki/Transports-and-simulator) for the failures that the simulator can give.
+See [Transports and simulator](https://github.com/cordati/copymapper/wiki/Transports-and-simulator) for the failures that the simulator can give.
 
 ### Other transports
 
-- [HTTP transport](https://github.com/dazz-pt/copymapper/wiki/HTTP-transport): `HttpTransport` sends the book bytes to an HTTP endpoint with a binary body.
-- [IBM MQ](https://github.com/dazz-pt/copymapper/wiki/IBM-MQ): `MqTransport` puts the book bytes on a request queue, and gets the reply from a reply queue.
+- [HTTP transport](https://github.com/cordati/copymapper/wiki/HTTP-transport): `HttpTransport` sends the book bytes to an HTTP endpoint with a binary body.
+- [IBM MQ](https://github.com/cordati/copymapper/wiki/IBM-MQ): `MqTransport` puts the book bytes on a request queue, and gets the reply from a reply queue.
 
-[Transports and simulator](https://github.com/dazz-pt/copymapper/wiki/Transports-and-simulator#choose-a-transport) compares the transports, and tells how to write your own transport.
+[Transports and simulator](https://github.com/cordati/copymapper/wiki/Transports-and-simulator#choose-a-transport) compares the transports, and tells how to write your own transport.
 
 ## Copybook generator
 
 The copybook generator reads a COBOL copybook and writes the annotated Java classes. Use one of these tools:
 
-- **[Command line](https://github.com/dazz-pt/copymapper/wiki/Copybook-generator-CLI)**: `java -jar copymapper-copybook-cli-<version>-all.jar generate ORDERS.cpy --package com.example.orders --output-dir src/main/java`
-- **[Gradle plugin](https://github.com/dazz-pt/copymapper/wiki/Copybook-generator-Gradle-plugin)**: `id("pt.dazz.copymapper.copybook") version "0.28.0"`. It generates the classes in each build.
-- **[Maven plugin](https://github.com/dazz-pt/copymapper/wiki/Copybook-generator-Maven-plugin)**: the goal `generate` of `pt.dazz.copymapper:copymapper-copybook-maven-plugin`. It generates the classes in each build.
+- **[Command line](https://github.com/cordati/copymapper/wiki/Copybook-generator-CLI)**: `java -jar copymapper-copybook-cli-<version>-all.jar generate ORDERS.cpy --package com.example.orders --output-dir src/main/java`
+- **[Gradle plugin](https://github.com/cordati/copymapper/wiki/Copybook-generator-Gradle-plugin)**: `id("com.cordati.copymapper.copybook") version "0.28.0"`. It generates the classes in each build.
+- **[Maven plugin](https://github.com/cordati/copymapper/wiki/Copybook-generator-Maven-plugin)**: the goal `generate` of `com.cordati.copymapper:copymapper-copybook-maven-plugin`. It generates the classes in each build.
 
-See [Copybook generator](https://github.com/dazz-pt/copymapper/wiki/Copybook-generator) for the options file and the mapping rules.
+See [Copybook generator](https://github.com/cordati/copymapper/wiki/Copybook-generator) for the options file and the mapping rules.
 
 ## Documentation
 
 | Topic | Wiki page |
 |---|---|
-| Installation, the first book, and the client | [Getting started](https://github.com/dazz-pt/copymapper/wiki/Getting-started) |
-| `@Operation`, `@Field`, `@Occurs`, `@Defaults`, Lombok | [Annotations reference](https://github.com/dazz-pt/copymapper/wiki/Annotations-reference) |
-| The six conventions, and the explicit style | [Conventions](https://github.com/dazz-pt/copymapper/wiki/Conventions) |
-| `pic` strings, byte sizes, Java types, and conversion rules | [PIC syntax and type mapping](https://github.com/dazz-pt/copymapper/wiki/PIC-syntax-and-type-mapping) |
-| `OCCURS DEPENDING ON`, pagination, and fixed `OCCURS` | [Collections and fixed OCCURS](https://github.com/dazz-pt/copymapper/wiki/Collections-and-fixed-OCCURS) |
-| `REDEFINES` with a discriminator | [Subtypes (REDEFINES)](https://github.com/dazz-pt/copymapper/wiki/Subtypes-REDEFINES) |
-| `REDEFINES` without a discriminator | [REDEFINES views](https://github.com/dazz-pt/copymapper/wiki/REDEFINES-views) |
-| The exception hierarchy | [Error handling](https://github.com/dazz-pt/copymapper/wiki/Error-handling) |
-| The comparison of the transports, the transport SPI, and the simulator | [Transports and simulator](https://github.com/dazz-pt/copymapper/wiki/Transports-and-simulator) |
-| &nbsp;&nbsp;↳ The CICS Transaction Gateway transport | [CICS Transaction Gateway](https://github.com/dazz-pt/copymapper/wiki/CICS-Transaction-Gateway) |
-| &nbsp;&nbsp;↳ The HTTP transport | [HTTP transport](https://github.com/dazz-pt/copymapper/wiki/HTTP-transport) |
-| &nbsp;&nbsp;↳ The IBM MQ transport | [IBM MQ](https://github.com/dazz-pt/copymapper/wiki/IBM-MQ) |
-| The Spring Boot auto-configuration | [Spring Boot](https://github.com/dazz-pt/copymapper/wiki/Spring-Boot) |
-| The copybook generator, the CLI, and the build plugins | [Copybook generator](https://github.com/dazz-pt/copymapper/wiki/Copybook-generator) |
-| Frequent problems | [FAQ and troubleshooting](https://github.com/dazz-pt/copymapper/wiki/FAQ-and-troubleshooting) |
-| The build, the commits, and the releases | [Contributing](https://github.com/dazz-pt/copymapper/wiki/Contributing) |
+| Installation, the first book, and the client | [Getting started](https://github.com/cordati/copymapper/wiki/Getting-started) |
+| `@Operation`, `@Field`, `@Occurs`, `@Defaults`, Lombok | [Annotations reference](https://github.com/cordati/copymapper/wiki/Annotations-reference) |
+| The six conventions, and the explicit style | [Conventions](https://github.com/cordati/copymapper/wiki/Conventions) |
+| `pic` strings, byte sizes, Java types, and conversion rules | [PIC syntax and type mapping](https://github.com/cordati/copymapper/wiki/PIC-syntax-and-type-mapping) |
+| `OCCURS DEPENDING ON`, pagination, and fixed `OCCURS` | [Collections and fixed OCCURS](https://github.com/cordati/copymapper/wiki/Collections-and-fixed-OCCURS) |
+| `REDEFINES` with a discriminator | [Subtypes (REDEFINES)](https://github.com/cordati/copymapper/wiki/Subtypes-REDEFINES) |
+| `REDEFINES` without a discriminator | [REDEFINES views](https://github.com/cordati/copymapper/wiki/REDEFINES-views) |
+| The exception hierarchy | [Error handling](https://github.com/cordati/copymapper/wiki/Error-handling) |
+| The comparison of the transports, the transport SPI, and the simulator | [Transports and simulator](https://github.com/cordati/copymapper/wiki/Transports-and-simulator) |
+| &nbsp;&nbsp;↳ The CICS Transaction Gateway transport | [CICS Transaction Gateway](https://github.com/cordati/copymapper/wiki/CICS-Transaction-Gateway) |
+| &nbsp;&nbsp;↳ The HTTP transport | [HTTP transport](https://github.com/cordati/copymapper/wiki/HTTP-transport) |
+| &nbsp;&nbsp;↳ The IBM MQ transport | [IBM MQ](https://github.com/cordati/copymapper/wiki/IBM-MQ) |
+| The Spring Boot auto-configuration | [Spring Boot](https://github.com/cordati/copymapper/wiki/Spring-Boot) |
+| The copybook generator, the CLI, and the build plugins | [Copybook generator](https://github.com/cordati/copymapper/wiki/Copybook-generator) |
+| Frequent problems | [FAQ and troubleshooting](https://github.com/cordati/copymapper/wiki/FAQ-and-troubleshooting) |
+| The build, the commits, and the releases | [Contributing](https://github.com/cordati/copymapper/wiki/Contributing) |
 
 The source of the wiki is the folder [`docs/wiki/`](docs/wiki). Change the wiki in a pull request, not in the web editor.
 
@@ -412,12 +425,12 @@ The source of the wiki is the folder [`docs/wiki/`](docs/wiki). Change the wiki 
 | `copymapper-transport-simulator` | A transport for tests. It runs handlers in the same JVM. |
 | `copymapper-transport-ctg` | A transport for CICS programs through the CICS Transaction Gateway (ECI). Add the IBM `ctgclient.jar` yourself. |
 | `copymapper-transport-http` | A transport for an HTTP endpoint that accepts the bytes of the book. It uses only the JDK HTTP client. |
-| `copymapper-transport-mq` | A transport for IBM MQ request and reply queues (Jakarta Messaging). See [IBM MQ](https://github.com/dazz-pt/copymapper/wiki/IBM-MQ). |
+| `copymapper-transport-mq` | A transport for IBM MQ request and reply queues (Jakarta Messaging). See [IBM MQ](https://github.com/cordati/copymapper/wiki/IBM-MQ). |
 | `copymapper-spring-boot` | Spring Boot 4 auto-configuration for `CopyMapperClient` (built and tested with 4.1.2). |
 | `copymapper-copybook` | The copybook generator library: parser, model, JSON form, and Java generator. |
 | `copymapper-runtime` | The mapping spec runtime: the layout compiler and its open decisions. |
 | `copymapper-copybook-cli` | The command line of the copybook generator. |
-| `copymapper-copybook-gradle-plugin` | The Gradle plugin of the copybook generator (`pt.dazz.copymapper.copybook`). |
+| `copymapper-copybook-gradle-plugin` | The Gradle plugin of the copybook generator (`com.cordati.copymapper.copybook`). |
 | `copymapper-copybook-maven-plugin` | The Maven plugin of the copybook generator (goal `generate`). |
 | `copymapper-examples` | Working examples. The wiki uses them. |
 | `copymapper-examples-gradle-plugin` | A standalone build that uses the Gradle plugin. |

@@ -9,7 +9,7 @@ Add the transport and the IBM MQ classes for Jakarta Messaging. Gradle:
 
 ```kotlin
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-transport-mq:<version>")
+    implementation("com.cordati.copymapper:copymapper-transport-mq:<version>")
     implementation("com.ibm.mq:com.ibm.mq.jakarta.client:9.4.3.0")
 }
 ```
@@ -18,7 +18,7 @@ Maven:
 
 ```xml
 <dependency>
-    <groupId>pt.dazz.copymapper</groupId>
+    <groupId>com.cordati.copymapper</groupId>
     <artifactId>copymapper-transport-mq</artifactId>
     <version><!-- version --></version>
 </dependency>

@@ -14,8 +14,8 @@ This page shows the full path from an empty project to the first call to a COBOL
 
 ## Choose the modules
 
-All modules have the group `pt.dazz.copymapper`. Use the same version for all CopyMapper modules.
-Replace `<version>` with the latest version: ![Maven Central](https://img.shields.io/maven-central/v/pt.dazz.copymapper/copymapper-core)
+All modules have the group `com.cordati.copymapper`. Use the same version for all CopyMapper modules.
+Replace `<version>` with the latest version: ![Maven Central](https://img.shields.io/maven-central/v/com.cordati.copymapper/copymapper-core)
 
 | Module | Scope | Use it for |
 |---|---|---|
@@ -49,10 +49,10 @@ repositories {
 }
 
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-core:<version>")
-    annotationProcessor("pt.dazz.copymapper:copymapper-processor:<version>")
+    implementation("com.cordati.copymapper:copymapper-core:<version>")
+    annotationProcessor("com.cordati.copymapper:copymapper-processor:<version>")
 
-    testImplementation("pt.dazz.copymapper:copymapper-transport-simulator:<version>")
+    testImplementation("com.cordati.copymapper:copymapper-transport-simulator:<version>")
 }
 ```
 
@@ -67,7 +67,7 @@ The other order also works. The processor tests run both orders.
 dependencies {
     compileOnly("org.projectlombok:lombok:<lombok-version>")
     annotationProcessor("org.projectlombok:lombok:<lombok-version>")
-    annotationProcessor("pt.dazz.copymapper:copymapper-processor:<version>")
+    annotationProcessor("com.cordati.copymapper:copymapper-processor:<version>")
 }
 ```
 
@@ -84,12 +84,12 @@ The processor goes in `annotationProcessorPaths` of the `maven-compiler-plugin`,
 
 <dependencies>
   <dependency>
-    <groupId>pt.dazz.copymapper</groupId>
+    <groupId>com.cordati.copymapper</groupId>
     <artifactId>copymapper-core</artifactId>
     <version>${copymapper.version}</version>
   </dependency>
   <dependency>
-    <groupId>pt.dazz.copymapper</groupId>
+    <groupId>com.cordati.copymapper</groupId>
     <artifactId>copymapper-transport-simulator</artifactId>
     <version>${copymapper.version}</version>
     <scope>test</scope>
@@ -105,7 +105,7 @@ The processor goes in `annotationProcessorPaths` of the `maven-compiler-plugin`,
       <configuration>
         <annotationProcessorPaths>
           <path>
-            <groupId>pt.dazz.copymapper</groupId>
+            <groupId>com.cordati.copymapper</groupId>
             <artifactId>copymapper-processor</artifactId>
             <version>${copymapper.version}</version>
           </path>
@@ -143,7 +143,7 @@ Put Lombok before CopyMapper in `annotationProcessorPaths`. Add Lombok also as a
     <version>x.y.z</version>   <!-- the Lombok version -->
   </path>
   <path>
-    <groupId>pt.dazz.copymapper</groupId>
+    <groupId>com.cordati.copymapper</groupId>
     <artifactId>copymapper-processor</artifactId>
     <version>${copymapper.version}</version>
   </path>
@@ -178,8 +178,8 @@ Thus, the request has 22 bytes. The response has 80 bytes plus 26 bytes for each
 The class in convention style:
 
 ```java
-import static pt.dazz.copymapper.annotation.Direction.INPUT;
-import static pt.dazz.copymapper.annotation.Direction.OUTPUT;
+import static com.cordati.copymapper.annotation.Direction.INPUT;
+import static com.cordati.copymapper.annotation.Direction.OUTPUT;
 
 @Operation
 public class GetCustomerOrders implements Continuable, Validatable {
@@ -274,7 +274,7 @@ mvn verify
 ```
 
 The processor generates the codec `GetCustomerOrders_BookCodec` in the package of `GetCustomerOrders`.
-It also registers the codec in `META-INF/services/pt.dazz.copymapper.spi.BookCodec`. The client finds it at runtime with the `ServiceLoader`.
+It also registers the codec in `META-INF/services/com.cordati.copymapper.spi.BookCodec`. The client finds it at runtime with the `ServiceLoader`.
 
 An incorrect book stops the build with a compile error on the field. For example:
 
@@ -326,7 +326,7 @@ class GetCustomerOrdersTest {
 ```
 
 The simulator can also simulate an abend, a timeout, and a business error. See [Transports and simulator](Transports-and-simulator#the-simulator).
-The full test is `EndToEndTest` in [`copymapper-examples`](https://github.com/dazz-pt/copymapper/tree/main/copymapper-examples).
+The full test is `EndToEndTest` in [`copymapper-examples`](https://github.com/cordati/copymapper/tree/main/copymapper-examples).
 
 ## Connect to the mainframe
 

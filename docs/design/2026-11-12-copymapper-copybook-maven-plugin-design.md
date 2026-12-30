@@ -7,7 +7,7 @@ Related documents: `docs/design/2026-11-12-copymapper-copybook-gradle-plugin-des
 
 ## 1. Intent
 
-Version 0.5.0 added the Gradle plugin `pt.dazz.copymapper.copybook`. This design adds the same function for Maven builds.
+Version 0.5.0 added the Gradle plugin `com.cordati.copymapper.copybook`. This design adds the same function for Maven builds.
 
 The first user is a multi-module Maven project with a corporate parent POM and an internal Nexus. This setup must not be a limitation. The author decided: use the same rules as the Gradle plugin.
 
@@ -28,7 +28,7 @@ Non-goals:
 
 - Reading copybooks from a dependency artifact. In a multi-module project, one module generates the classes, and the other modules depend on its JAR (section 9).
 - Maven 4. On 2026-11-12, Maven 4 is still a release candidate (4.0.0-rc-7). The plugin uses only Maven 3 API, and the tests cover 3.6.3 to 3.9. The README says "tested with Maven 3.6.3 to 3.9". (A call of the designer.)
-- A goal prefix that works with no setup (`mvn copymapper-copybook:generate`). Maven resolves a prefix only for the groups in `settings.xml` (`<pluginGroups>`), and the publication does not write group-level plugin metadata. The README shows the `<executions>` form, and the full form `mvn pt.dazz.copymapper:copymapper-copybook-maven-plugin:<version>:generate`. (A call of the designer.)
+- A goal prefix that works with no setup (`mvn copymapper-copybook:generate`). Maven resolves a prefix only for the groups in `settings.xml` (`<pluginGroups>`), and the publication does not write group-level plugin metadata. The README shows the `<executions>` form, and the full form `mvn com.cordati.copymapper:copymapper-copybook-maven-plugin:<version>:generate`. (A call of the designer.)
 - An m2e (Eclipse) incremental build integration.
 - Global parse or mapping options in the plugin configuration (as in the Gradle plugin, section 2).
 
@@ -49,8 +49,8 @@ Anti-goals (a failure even if the code works):
 
 Move the tool-independent logic of the Gradle plugin into `copymapper-copybook`:
 
-- `pt.dazz.copymapper.copybook.gradle.PackageNames` becomes `pt.dazz.copymapper.copybook.tree.PackageNames` (public).
-- `pt.dazz.copymapper.copybook.gradle.CopybookGeneration` and `CopybookGenerationException` become `pt.dazz.copymapper.copybook.tree.CopybookTree` and `pt.dazz.copymapper.copybook.tree.CopybookTreeException` (public). The class names are a call of the designer.
+- `com.cordati.copymapper.copybook.gradle.PackageNames` becomes `com.cordati.copymapper.copybook.tree.PackageNames` (public).
+- `com.cordati.copymapper.copybook.gradle.CopybookGeneration` and `CopybookGenerationException` become `com.cordati.copymapper.copybook.tree.CopybookTree` and `com.cordati.copymapper.copybook.tree.CopybookTreeException` (public). The class names are a call of the designer.
 - The `Settings`, `Log`, `run`, `configCopyDirs`, and `optionsFile` members stay, with public visibility.
 - The message for a missing base package depends on the tool. `Settings` gets one more field: `String missingPackageMessage`. The Gradle plugin gives "Set copymapper.copybooks.packageName.". The Maven plugin gives "Set the packageName parameter of copymapper-copybook-maven-plugin.".
 - The collision message also names the tool option: `Settings` gets `String packagePerCopybookHint`. The Gradle plugin gives `copymapper.copybooks.packagePerCopybook = true`. The Maven plugin gives `<packagePerCopybook>true</packagePerCopybook>`.
@@ -60,8 +60,8 @@ Move the tool-independent logic of the Gradle plugin into `copymapper-copybook`:
 ## 5. Module and publication
 
 - New module: `copymapper-copybook-maven-plugin`. Add it to `settings.gradle.kts`.
-- Coordinates: `pt.dazz.copymapper:copymapper-copybook-maven-plugin`. Packaging: `maven-plugin`. Goal prefix: `copymapper-copybook`.
-- Mojo class: `pt.dazz.copymapper.copybook.maven.GenerateMojo`. Goal: `generate`. Default phase: `generate-sources`. Thread-safe: `true`.
+- Coordinates: `com.cordati.copymapper:copymapper-copybook-maven-plugin`. Packaging: `maven-plugin`. Goal prefix: `copymapper-copybook`.
+- Mojo class: `com.cordati.copymapper.copybook.maven.GenerateMojo`. Goal: `generate`. Default phase: `generate-sources`. Thread-safe: `true`.
 - Dependencies:
   - `implementation(project(":copymapper-copybook"))`.
   - `compileOnly` (Maven scope `provided`): `org.apache.maven:maven-plugin-api:3.6.3`, `org.apache.maven:maven-core:3.6.3`, `org.apache.maven.plugin-tools:maven-plugin-annotations` (a version that works with Maven 3.6.3).
@@ -76,7 +76,7 @@ Move the tool-independent logic of the Gradle plugin into `copymapper-copybook`:
 
 ```xml
 <plugin>
-  <groupId>pt.dazz.copymapper</groupId>
+  <groupId>com.cordati.copymapper</groupId>
   <artifactId>copymapper-copybook-maven-plugin</artifactId>
   <version>0.6.0</version>
   <executions>

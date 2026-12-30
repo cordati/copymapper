@@ -23,7 +23,7 @@ If no transport fits your middleware, write your own. See [The transport SPI](#t
 
 ## The transport SPI
 
-A transport implements one method of `pt.dazz.copymapper.spi.Transport`:
+A transport implements one method of `com.cordati.copymapper.spi.Transport`:
 
 ```java
 public interface Transport {
@@ -64,9 +64,9 @@ Each `TransportException` has the method `requestSent()`. It is `false` only whe
 
 ```java
 import java.util.Map;
-import pt.dazz.copymapper.exception.OperationNotFoundException;
-import pt.dazz.copymapper.spi.BookRequest;
-import pt.dazz.copymapper.spi.Transport;
+import com.cordati.copymapper.exception.OperationNotFoundException;
+import com.cordati.copymapper.spi.BookRequest;
+import com.cordati.copymapper.spi.Transport;
 
 public final class FixedResponseTransport implements Transport {
 
@@ -91,17 +91,17 @@ See [Getting started](Getting-started#connect-to-the-mainframe) for a transport 
 
 ## The simulator
 
-`SimulatorTransport` is in the module `copymapper-transport-simulator`, package `pt.dazz.copymapper.simulator`. It runs handlers in the same JVM. Use it in tests.
+`SimulatorTransport` is in the module `copymapper-transport-simulator`, package `com.cordati.copymapper.simulator`. It runs handlers in the same JVM. Use it in tests.
 
 ```kotlin
 dependencies {
-    testImplementation("pt.dazz.copymapper:copymapper-transport-simulator:<version>")
+    testImplementation("com.cordati.copymapper:copymapper-transport-simulator:<version>")
 }
 ```
 
 ```xml
 <dependency>
-  <groupId>pt.dazz.copymapper</groupId>
+  <groupId>com.cordati.copymapper</groupId>
   <artifactId>copymapper-transport-simulator</artifactId>
   <version>${copymapper.version}</version>
   <scope>test</scope>
@@ -178,7 +178,7 @@ simulator.register(codec.operationName(), payload -> {
 });
 ```
 
-`BookCodec` is in `pt.dazz.copymapper.spi`. `CodecContext` is in `pt.dazz.copymapper.convert`.
+`BookCodec` is in `com.cordati.copymapper.spi`. `CodecContext` is in `com.cordati.copymapper.convert`.
 
 ### Simulate failures
 

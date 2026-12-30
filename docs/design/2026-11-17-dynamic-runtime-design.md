@@ -2,9 +2,9 @@
 
 Date: 2026-11-17
 Status: proposed.
-Base package: `pt.dazz.copymapper`
+Base package: `com.cordati.copymapper`
 Parent specs: `2026-11-10-copymapper-design.md`, `2026-11-11-copymapper-copybook-design.md`, `2026-11-11-copymapper-fixed-occurs-design.md`, `2026-11-11-copymapper-subtypes-design.md`, `2026-11-13-empty-item-markers-design.md`, `2026-11-13-ctg-transport-design.md`
-Milestone: [Dynamic runtime](https://github.com/dazz-pt/copymapper/milestone/7). Issues: #135 to #144, #147, and #148. Related: #149.
+Milestone: [Dynamic runtime](https://github.com/cordati/copymapper/milestone/7). Issues: #135 to #144, #147, and #148. Related: #149.
 
 Decisions marked **[builder call]** come from the spec author, not from the project owner. You can change them if you have a good reason. All other decisions come from the project owner.
 
@@ -43,7 +43,7 @@ These are facts from `main` (v0.28.0):
 - `Picture` gives `numeric`, `signed`, `integerDigits`, `scale`, `edited`, and `byteLength(Usage, Sign)`. The AST `Usage` has `DISPLAY`, `COMP` (also `COMP-4` and `BINARY`), `COMP3`, and `COMP5`. `Occurs` has `min`, `max`, and `dependingOn`.
 - The parser expands `COPY ... REPLACING`, adds the slack bytes of `SYNC`, and rejects `COMP-1`, `COMP-2`, `NATIONAL`, and `POINTER`.
 - `copymapper-core` has no dependency. `copymapper-copybook` depends on `copymapper-core` and on Jackson 2.23 (`com.fasterxml.jackson`), in `ModelJson`, `GeneratorConfigJson`, and `JsonObject`.
-- The public classes `BookWriter` and `BookReader` in `pt.dazz.copymapper.codec` give all codec primitives: text, zoned, packed, binary, signs, dates, edited numbers, LOW-VALUES, and empty slots. A `CodecContext` gives the charset. The primitive classes in `codec.internal` are not an API.
+- The public classes `BookWriter` and `BookReader` in `com.cordati.copymapper.codec` give all codec primitives: text, zoned, packed, binary, signs, dates, edited numbers, LOW-VALUES, and empty slots. A `CodecContext` gives the charset. The primitive classes in `codec.internal` are not an API.
 - An encode or a decode error is a `MappingException`, or its subclass `InvalidValueException`.
 - In the annotation model, a field with the direction `INPUT` does not occupy bytes in the response, and an `OUTPUT` field does not occupy bytes in the request. The copybook generator thus keeps all items `INPUT_OUTPUT` outside a `REDEFINES` area.
 - `CtgTransport` has one ECI timeout for each instance. It does not read `BookRequest.attributes()`. A failure before the send and a failure after the send can have the same exception type, for example `ConnectionException`.
@@ -154,12 +154,12 @@ A discriminator, or a fixed selection for each direction. An area without one is
 
 ### 5.1 Module and packages
 
-- The mapping spec, its JSON form, and the draft are in `copymapper-copybook`, package `pt.dazz.copymapper.copybook.spec` **[builder call]**. Reason: the generator must read a mapping spec (#148), and `copymapper-runtime` depends on `copymapper-copybook`. A mapping spec in `copymapper-runtime` would make a cycle.
+- The mapping spec, its JSON form, and the draft are in `copymapper-copybook`, package `com.cordati.copymapper.copybook.spec` **[builder call]**. Reason: the generator must read a mapping spec (#148), and `copymapper-runtime` depends on `copymapper-copybook`. A mapping spec in `copymapper-runtime` would make a cycle.
 - Module `copymapper-runtime`: the compiler, the layout, and the codec. Dependencies: `api(project(":copymapper-core"))`, `api(project(":copymapper-copybook"))` for the mapping spec, and `api` Jackson 3 `jackson-databind`. The parser and JavaPoet (an `api` dependency of `copymapper-copybook`) are then on the classpath of the Gateway, but it does not use them.
 - Packages of `copymapper-runtime` **[builder call]**:
-  - `pt.dazz.copymapper.runtime.layout`: the compiler, the compile result, and the layout.
-  - `pt.dazz.copymapper.runtime.codec`: the interpreted codec.
-- `ArchitectureTest` of `copymapper-runtime` permits only `java..`, `tools.jackson..`, and `pt.dazz.copymapper..`. No package cycle.
+  - `com.cordati.copymapper.runtime.layout`: the compiler, the compile result, and the layout.
+  - `com.cordati.copymapper.runtime.codec`: the interpreted codec.
+- `ArchitectureTest` of `copymapper-runtime` permits only `java..`, `tools.jackson..`, and `com.cordati.copymapper..`. No package cycle.
 - The module is published to Maven Central.
 
 ### 5.2 Public API

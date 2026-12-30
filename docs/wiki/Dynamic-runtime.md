@@ -9,7 +9,7 @@ A mapping spec describes one copybook record. It has two sides for each item:
 - The COBOL side: the name, the level, the `PIC`, the usage, the sign, `OCCURS`, `REDEFINES`, `VALUE`, and the condition names.
 - The REST side: the JSON name, the direction, the JSON type, the format, the table, the counter, the variant, and the Java name.
 
-The spec is the record `MappingSpec` in the package `pt.dazz.copymapper.copybook.spec`. Its items are `SpecNode` records.
+The spec is the record `MappingSpec` in the package `com.cordati.copymapper.copybook.spec`. Its items are `SpecNode` records.
 The spec also holds the format version (always `1`), the source name, the source hash, the charset, and the byte order (always `BIG_ENDIAN`).
 The default charset is `IBM037`. The charset must be a single-byte charset.
 
@@ -171,6 +171,6 @@ The module `copymapper-runtime` depends on `copymapper-core` and `copymapper-cop
 
 ```kotlin
 dependencies {
-    implementation("pt.dazz.copymapper:copymapper-runtime:<version>")
+    implementation("com.cordati.copymapper:copymapper-runtime:<version>")
 }
 ```

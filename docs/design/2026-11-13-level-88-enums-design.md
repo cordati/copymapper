@@ -2,9 +2,9 @@
 
 Date: 2026-11-13
 Status: implemented in v0.19.0. The enum fields of the core and the processor are in v0.14.0.
-Base package: `pt.dazz.copymapper`
+Base package: `com.cordati.copymapper`
 Parent specs: `2026-11-10-copymapper-design.md`, `2026-11-11-copymapper-copybook-design.md`
-Issue: [#36](https://github.com/dazz-pt/copymapper/issues/36)
+Issue: [#36](https://github.com/cordati/copymapper/issues/36)
 
 The spec author wrote this spec without the project owner. Section 8 lists each decision for review, with the options and the reason for each choice.
 
@@ -53,7 +53,7 @@ Part 1 is one pull request. Parts 2 and 3 are a second pull request, after part 
 
 ### 3.1 Annotations
 
-Two new annotations are in `pt.dazz.copymapper.annotation`. Both have `CLASS` retention, as `@Field` has.
+Two new annotations are in `com.cordati.copymapper.annotation`. Both have `CLASS` retention, as `@Field` has.
 
 ```java
 public enum PartyRole {
