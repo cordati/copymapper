@@ -35,7 +35,7 @@ Apply the plugin and add the CopyMapper libraries in `build.gradle.kts`. Use the
 ```kotlin
 plugins {
     java
-    id("com.cordati.copymapper.copybook") version "0.28.0"
+    id("com.cordati.copymapper.copybook") version "0.29.0"
 }
 
 repositories {
@@ -43,8 +43,8 @@ repositories {
 }
 
 dependencies {
-    implementation("com.cordati.copymapper:copymapper-core:0.28.0")
-    annotationProcessor("com.cordati.copymapper:copymapper-processor:0.28.0")
+    implementation("com.cordati.copymapper:copymapper-core:0.29.0")
+    annotationProcessor("com.cordati.copymapper:copymapper-processor:0.29.0")
 }
 
 copymapper {
